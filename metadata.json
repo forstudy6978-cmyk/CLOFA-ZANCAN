@@ -1,0 +1,6 @@
+{
+  "name": "CLOFA ZANCAN — Haute Horlogerie",
+  "description": "Luxury Swiss mechanical skeleton watches and haute horlogerie collections by CLOFA ZANCAN.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
