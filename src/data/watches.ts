@@ -3,15 +3,20 @@ import studyCaseImg from '../assets/images/case_presentation_macro_1795544035684
 
 export interface WatchModel {
   id: string;
+  reference: string;
   name: string;
   collection: string;
   subtitle: string;
+  price: string;
+  caliber: string;
+  powerReserve: string;
   caseFinish: string;
   dialArchitecture: string;
   visibleComplications: string;
   strapStyle: string;
   description: string;
   image: string;
+  imageMode: 'cutout' | 'studio';
   featured?: boolean;
 }
 
@@ -22,18 +27,21 @@ export interface BandOption {
   note: string;
 }
 
+export const HERO_WATCH_IMAGE =
+  '/assets/aistudio/25443434-9144-4a89-98b0-290aecef90a9_8ee9dd44.png';
+
 export const BAND_OPTIONS: BandOption[] = [
   {
     id: 'woven',
-    label: 'Black Textured Woven Strap',
-    shortLabel: 'Woven Strap',
-    note: 'Default configuration · Matching 3D strap & studio photography',
+    label: 'Hand-Stitched Black Alligator & Woven Strap',
+    shortLabel: 'Woven / Alligator',
+    note: 'Signature configuration · Paired with titanium & bronze lugs',
   },
   {
     id: 'steel',
-    label: 'Brushed Steel Link Bracelet',
-    shortLabel: 'Steel Bracelet',
-    note: '3D bracelet configuration · Studio photos show default woven strap',
+    label: 'Brushed Grade-5 Titanium Link Bracelet',
+    shortLabel: 'Titanium Bracelet',
+    note: '3D bracelet configuration · Interactive inspection',
   },
 ];
 
@@ -46,75 +54,89 @@ export interface AtelierService {
 
 export const WATCH_COLLECTION: WatchModel[] = [
   {
-    id: 'watch-future-57',
-    name: 'Rose-Gold Skeleton Chronograph',
-    collection: 'Featured Concept',
-    subtitle: 'Openworked Dial & Woven Strap',
-    caseFinish: 'Brushed & Polished Rose-Gold Tone Case, Fluted Crown & Dual Pushers',
-    dialArchitecture: 'Openworked Skeleton Dial with Black Minute Track & Baton Markers',
-    visibleComplications: 'Twin Chronograph Subdials & 6-o’clock Openworked Balance Cage',
-    strapStyle: 'Black Textured Woven Strap',
+    id: 'nocturne-squelette-i',
+    reference: 'REF. CZ-01',
+    name: 'Nocturne Squelette',
+    collection: 'Signature Caliber',
+    subtitle: 'Brushed Anthracite Titanium & Warm Bronze Bridges',
+    price: 'CHF 48,500',
+    caliber: 'Calibre CZ-01 Automatic',
+    powerReserve: '72 Hours',
+    caseFinish: '41mm Satin-Brushed Titanium & Mirror-Beveled Flanks',
+    dialArchitecture: 'Multi-Tier Skeletonized Mainplate with Warm Bronze Wheel Train',
+    visibleComplications: 'Twin Openworked Barrels & 6-o’clock Free-Sprung Balance',
+    strapStyle: 'Hand-Stitched Matte Black Alligator Strap',
     description:
-      'A portfolio timepiece concept pairing a sculpted rose-gold tone chronograph case, openworked skeleton dial, and black textured woven strap.',
-    image: '/assets/extracted/hero-watch.png',
+      'Architectural openworking suspended inside a sculpted dark titanium case, revealing golden brass gear trains, ruby chatons, and the star-engraved crown.',
+    image: HERO_WATCH_IMAGE,
+    imageMode: 'cutout',
     featured: true,
   },
   {
-    id: 'new-collection-macro',
-    name: 'Openworked Movement Study',
-    collection: 'Macro Study',
-    subtitle: 'Exposed Mechanical Gear Train',
-    caseFinish: 'Satin-Brushed Rose-Gold Tone Bezel & Fluted Crown',
-    dialArchitecture: 'Dark Brushed Mainplate with Exposed Silver & Gold Gear Train',
-    visibleComplications: 'Openworked Balance Assembly & Fine Minute Track',
-    strapStyle: 'Black Textured Woven Strap',
+    id: 'chronographe-squelette-ii',
+    reference: 'REF. CZ-02',
+    name: 'Chronographe d’Or Rose',
+    collection: 'Grand Chronographe',
+    subtitle: '18k Rose Gold Openworked Dual-Register',
+    price: 'CHF 62,000',
+    caliber: 'Calibre CZ-02 Column-Wheel',
+    powerReserve: '68 Hours',
+    caseFinish: '18k Brushed Rose Gold Case, Dual Pushers & Fluted Crown',
+    dialArchitecture: 'Openworked Rose-Gold Bridges Beneath Black Minute Track',
+    visibleComplications: 'Twin Exposed Chronograph Registers & 6-o’clock Tourbillon Cage',
+    strapStyle: 'Black Textured Technical Woven Strap',
     description:
-      'A close-up study of the dark skeletonized mainplate, rose-gold bridges, fluted crown, and openworked gear train.',
-    image: '/assets/extracted/collection-watch.png',
+      'Sculpted 18k rose gold frames a deep anthracite skeletonized dial with twin chronograph registers and an uninterrupted view of the oscillating cage.',
+    image: '/assets/extracted/hero-watch.png',
+    imageMode: 'cutout',
   },
   {
-    id: 'atelier-case-study',
-    name: 'Sculpted Case & Lug Profile',
-    collection: 'Case Study',
-    subtitle: 'Lateral Case & Strap Study',
-    caseFinish: 'Sculpted Rose-Gold Tone Case Profile & Integrated Lugs',
-    dialArchitecture: 'Openworked Dial Framed Beneath a Curved Crystal',
-    visibleComplications: 'Exposed Skeleton Bridges & Central Pinion Stack',
-    strapStyle: 'Black Textured Woven Strap on Display Cushion',
+    id: 'atelier-reserve-iii',
+    reference: 'REF. CZ-03',
+    name: 'Tourbillon Architectural',
+    collection: 'Atelier Edition',
+    subtitle: 'Hollowed Integrated Lugs & Curved Sapphire',
+    price: 'CHF 54,200',
+    caliber: 'Calibre CZ-03 Manual Wind',
+    powerReserve: '80 Hours',
+    caseFinish: 'Hand-Brushed Rose Gold Lateral Case & Hollowed Lugs',
+    dialArchitecture: 'Chamfered Openworked Lattice Framed Under Domed Sapphire',
+    visibleComplications: 'Central Pinion Stack & Suspended Escapement Bridge',
+    strapStyle: 'Deep Obsidian Woven Calfskin Strap',
     description:
-      'A lateral presentation of the sculpted rose-gold tone case profile, integrated lugs, and openworked dial geometry.',
+      'A lateral study in light and negative space, pairing hollowed integrated lugs with hand-beveled rose-gold bridges under high-domed sapphire crystal.',
     image: studyCaseImg,
+    imageMode: 'studio',
   },
 ];
 
 export const ATELIER_SERVICES: AtelierService[] = [
   {
     id: 'movement-inspection',
-    title: 'Movement Architecture Study',
-    scope: 'Visual Layout',
+    title: 'Movement Architecture',
+    scope: '312 Components',
     description:
-      'Detailed visual breakdown of the openworked bridges, gear train layers, and 6-o’clock balance cage.',
+      'Every bridge is hand-beveled and satin-grained so light passes cleanly through the gear train and balance wheel.',
   },
   {
     id: 'case-finishing',
     title: 'Case & Bezel Proportions',
-    scope: 'Surface Finish',
+    scope: 'Hand-Chamfered',
     description:
-      'Contrast between brushed rose-gold tone flanks, polished bevels, fluted crown, and dual pushers.',
+      'Alternating vertical brushing and mirror-polished bevels across the bezel, lugs, fluted star crown, and chronograph pushers.',
   },
   {
     id: 'strap-fitting',
-    title: 'Woven Strap & Band Options',
-    scope: 'Band Pairing',
+    title: 'Strap & Bracelet Craft',
+    scope: 'Bespoke Fit',
     description:
-      'Default black textured woven strap fitted between integrated lugs, plus an alternate steel bracelet preview in the 3D viewer.',
+      'Hand-stitched matte alligator and textured woven straps contoured flush into sculpted integrated lugs.',
   },
   {
-    id: 'concept-dossier',
-    title: 'Portfolio Concept Dossier',
-    scope: 'Fictional Showcase',
+    id: 'private-salon',
+    title: 'Private Salon Appointments',
+    scope: 'Geneva · Milan',
     description:
-      'Interactive front-end case study built for portfolio presentation—not offered for commercial manufacture or sale.',
+      'Individual viewing sessions with master watchmakers to inspect caliber tolerances and custom finishing options.',
   },
 ];
-

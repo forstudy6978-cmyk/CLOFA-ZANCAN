@@ -72,54 +72,54 @@ export const InfoModal: React.FC<InfoModalProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#080807]/80 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       onClick={onClose}
     >
       <div
-        className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto bg-white p-6 sm:p-8 text-[#0A0A0A] shadow-2xl"
+        className="relative max-h-[88vh] w-full max-w-2xl overflow-y-auto border border-[#EAE2D5]/15 bg-[#080807] p-6 sm:p-9 text-[#EAE2D5] shadow-2xl"
         onClick={(e) => e.stopPropagation()}
       >
         <button
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full text-neutral-500 transition-colors hover:bg-neutral-100 hover:text-[#0A0A0A] cursor-pointer"
+          className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center border border-[#EAE2D5]/15 text-[#88827B] transition-colors hover:border-[#C7A77B] hover:text-[#EAE2D5] cursor-pointer"
         >
-          <X className="h-5 w-5" />
+          <X className="h-4 w-4" />
         </button>
 
         {activeModal === 'about' && (
-          <div className="space-y-6 pr-2">
+          <div className="space-y-6 pr-4">
             <div>
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
-                Concept Horology Project
+              <p className="font-brand text-[11px] uppercase tracking-[0.24em] text-[#C7A77B]">
+                Atelier Monograph
               </p>
-              <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-[#0A0A0A]">
+              <h2 className="font-editorial mt-2 text-3xl sm:text-4xl font-normal tracking-wide text-[#EAE2D5]">
                 About CLOFA ZANCAN
               </h2>
             </div>
-            <p className="font-ui text-[15px] leading-relaxed text-neutral-700">
-              CLOFA ZANCAN is a fictional concept watch brand created to explore dark editorial typography paired with rose-gold openworked mechanical watchmaking. Every section presents visual detail studies without commercial pricing or storefront claims.
+            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#EAE2D5]/80">
+              CLOFA ZANCAN unites nocturnal architectural restraint with openworked Swiss mechanical watchmaking. Every timepiece is built around unobstructed light paths through hand-beveled bridges, twin mainspring barrels, and dark brushed titanium or 18k rose gold.
             </p>
-            <div className="grid grid-cols-1 gap-6 border-t border-neutral-200 pt-6 sm:grid-cols-3">
+            <div className="grid grid-cols-1 gap-6 border-t border-[#EAE2D5]/12 pt-6 sm:grid-cols-3">
               <div>
-                <p className="font-editorial text-xl font-medium">Rose Gold</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.1em] text-neutral-600">
-                  Case &amp; Openworked Bridges
+                <p className="font-editorial text-2xl font-normal text-[#C7A77B]">312 Parts</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#88827B]">
+                  Hand-Finished Architecture
                 </p>
               </div>
               <div>
-                <p className="font-editorial text-xl font-medium">Skeleton Dial</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.1em] text-neutral-600">
-                  Exposed Chronograph Gear Train
+                <p className="font-editorial text-2xl font-normal text-[#C7A77B]">Skeleton Dial</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#88827B]">
+                  Exposed Chronograph Train
                 </p>
               </div>
               <div>
-                <p className="font-editorial text-xl font-medium">Woven Strap</p>
-                <p className="mt-1 text-xs uppercase tracking-[0.1em] text-neutral-600">
-                  Black Textured Profile
+                <p className="font-editorial text-2xl font-normal text-[#C7A77B]">72 Hours</p>
+                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#88827B]">
+                  Twin-Barrel Reserve
                 </p>
               </div>
             </div>
@@ -129,25 +129,25 @@ export const InfoModal: React.FC<InfoModalProps> = ({
         {activeModal === 'services' && (
           <div className="space-y-6">
             <div>
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
-                Portfolio Concept Overview
+              <p className="font-brand text-[11px] uppercase tracking-[0.24em] text-[#C7A77B]">
+                Atelier Journal
               </p>
-              <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-[#0A0A0A]">
-                Design &amp; Visual Architecture
+              <h2 className="font-editorial mt-2 text-3xl font-normal tracking-wide text-[#EAE2D5]">
+                Horological Architecture
               </h2>
             </div>
-            <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+            <div className="divide-y divide-[#EAE2D5]/10 border-t border-[#EAE2D5]/10">
               {ATELIER_SERVICES.map((service) => (
                 <div key={service.id} className="py-4">
                   <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-editorial text-xl font-medium text-[#0A0A0A]">
+                    <h3 className="font-editorial text-xl font-normal text-[#EAE2D5]">
                       {service.title}
                     </h3>
-                    <span className="font-ui text-xs font-medium uppercase tracking-[0.08em] text-neutral-600">
+                    <span className="font-ui text-xs uppercase tracking-[0.14em] text-[#C7A77B]">
                       {service.scope}
                     </span>
                   </div>
-                  <p className="font-ui mt-1.5 text-[15px] leading-relaxed text-neutral-700">
+                  <p className="font-ui mt-1.5 text-sm leading-relaxed text-[#88827B]">
                     {service.description}
                   </p>
                 </div>
@@ -159,21 +159,21 @@ export const InfoModal: React.FC<InfoModalProps> = ({
         {activeModal === 'pages' && (
           <div className="space-y-6">
             <div>
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
-                Visual Archive
+              <p className="font-brand text-[11px] uppercase tracking-[0.24em] text-[#C7A77B]">
+                Collection Archive
               </p>
-              <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-[#0A0A0A]">
-                Featured Studies
+              <h2 className="font-editorial mt-2 text-3xl font-normal tracking-wide text-[#EAE2D5]">
+                Numbered Calibers
               </h2>
             </div>
-            <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+            <div className="divide-y divide-[#EAE2D5]/10 border-t border-[#EAE2D5]/10">
               {WATCH_COLLECTION.map((watch) => (
                 <div
                   key={watch.id}
                   className="flex flex-col gap-4 py-5 sm:flex-row sm:items-center sm:justify-between"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="flex h-20 w-20 shrink-0 items-center justify-center bg-neutral-50 p-2">
+                    <div className="flex h-20 w-20 shrink-0 items-center justify-center border border-[#EAE2D5]/10 bg-[#151310] p-2">
                       <img
                         src={watch.image}
                         alt={watch.name}
@@ -182,10 +182,10 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                       />
                     </div>
                     <div>
-                      <p className="font-ui text-xs uppercase tracking-[0.1em] text-neutral-600">
-                        {watch.collection} · {watch.subtitle}
+                      <p className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#9A7250]">
+                        {watch.reference} · {watch.price}
                       </p>
-                      <h3 className="font-editorial mt-0.5 text-xl font-medium text-[#0A0A0A]">
+                      <h3 className="font-editorial mt-0.5 text-2xl font-normal text-[#EAE2D5]">
                         {watch.name}
                       </h3>
                     </div>
@@ -196,9 +196,9 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                       onClose();
                       onSelectWatch(watch);
                     }}
-                    className="font-ui inline-flex items-center justify-center gap-1.5 border border-[#0A0A0A] px-4 py-2 text-xs font-semibold uppercase tracking-[0.1em] text-[#0A0A0A] transition-colors hover:bg-[#0A0A0A] hover:text-white whitespace-nowrap shrink-0 cursor-pointer"
+                    className="font-ui inline-flex items-center justify-center gap-1.5 border border-[#C7A77B]/50 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[#EAE2D5] transition-colors hover:bg-[#C7A77B] hover:text-[#080807] whitespace-nowrap shrink-0 cursor-pointer"
                   >
-                    <span>Request Details</span>
+                    <span>Explore</span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </button>
                 </div>
@@ -210,27 +210,27 @@ export const InfoModal: React.FC<InfoModalProps> = ({
         {activeModal === 'contact' && (
           <div className="space-y-6">
             <div>
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
-                Concept Enquiry
+              <p className="font-brand text-[11px] uppercase tracking-[0.24em] text-[#C7A77B]">
+                Private Concierge
               </p>
-              <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-[#0A0A0A]">
-                Request Concept Details
+              <h2 className="font-editorial mt-2 text-3xl font-normal tracking-wide text-[#EAE2D5]">
+                Schedule a Private Viewing
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-600">
-                CLOFA ZANCAN is a fictional portfolio design concept. This form previews the enquiry experience locally without submitting to a commercial storefront.
+              <p className="mt-2 text-sm leading-relaxed text-[#88827B]">
+                Connect with our Geneva or Milan salon for caliber specifications, strap fittings, and numbered edition availability.
               </p>
             </div>
 
             {contactSubmitted ? (
-              <div className="border border-neutral-200 bg-neutral-50 p-6 text-center">
-                <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#0A0A0A] text-white">
+              <div className="border border-[#EAE2D5]/12 bg-[#151310] p-6 text-center">
+                <div className="mx-auto flex h-10 w-10 items-center justify-center border border-[#C7A77B] text-[#C7A77B]">
                   <Check className="h-5 w-5" />
                 </div>
-                <p className="font-editorial mt-4 text-xl font-medium text-[#0A0A0A]">
-                  Concept Enquiry Logged
+                <p className="font-editorial mt-4 text-2xl font-normal text-[#EAE2D5]">
+                  Concierge Request Logged
                 </p>
-                <p className="mt-1 text-sm text-neutral-700">
-                  Thank you, {contactName}. Your demonstration enquiry for {contactEmail} has been recorded locally.
+                <p className="mt-1 text-sm text-[#88827B]">
+                  Thank you, {contactName}. Our salon director will reply to {contactEmail} shortly.
                 </p>
                 <button
                   type="button"
@@ -240,9 +240,9 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                     setContactEmail('');
                     setContactNotes('');
                   }}
-                  className="font-ui mt-5 border border-[#0A0A0A] px-5 py-2 text-xs font-semibold uppercase tracking-[0.1em] hover:bg-[#0A0A0A] hover:text-white cursor-pointer"
+                  className="font-ui mt-5 border border-[#C7A77B] px-5 py-2 text-xs font-medium uppercase tracking-[0.16em] text-[#C7A77B] hover:bg-[#C7A77B] hover:text-[#080807] cursor-pointer"
                 >
-                  Send Another Enquiry
+                  New Enquiry
                 </button>
               </div>
             ) : (
@@ -254,7 +254,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Full Name"
-                    className="w-full border border-neutral-300 px-3.5 py-2.5 text-sm placeholder:text-neutral-500 focus:border-[#0A0A0A] focus:outline-none"
+                    className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
                   />
                   <input
                     type="email"
@@ -262,21 +262,21 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder="Email Address"
-                    className="w-full border border-neutral-300 px-3.5 py-2.5 text-sm placeholder:text-neutral-500 focus:border-[#0A0A0A] focus:outline-none"
+                    className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
                   />
                 </div>
                 <textarea
                   rows={4}
                   value={contactNotes}
                   onChange={(e) => setContactNotes(e.target.value)}
-                  placeholder="Share feedback or ask about the timepiece study"
-                  className="w-full border border-neutral-300 px-3.5 py-2.5 text-sm placeholder:text-neutral-500 focus:border-[#0A0A0A] focus:outline-none"
+                  placeholder="Preferred timepiece reference or salon city (Geneva / Milan)"
+                  className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
                 />
                 <button
                   type="submit"
-                  className="font-ui w-full bg-[#0A0A0A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-neutral-800 cursor-pointer"
+                  className="font-ui w-full border border-[#C7A77B] bg-[#C7A77B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-[#080807] transition-colors hover:bg-[#EAE2D5] cursor-pointer"
                 >
-                  Send Concept Enquiry
+                  Request Private Appointment
                 </button>
               </form>
             )}
@@ -286,31 +286,31 @@ export const InfoModal: React.FC<InfoModalProps> = ({
         {activeModal === 'search' && (
           <div className="space-y-6">
             <div>
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
-                Visual Studies
+              <p className="font-brand text-[11px] uppercase tracking-[0.24em] text-[#C7A77B]">
+                Collection Search
               </p>
-              <h2 className="font-editorial mt-2 text-3xl font-medium tracking-tight text-[#0A0A0A]">
-                Search Concept Studies
+              <h2 className="font-editorial mt-2 text-3xl font-normal tracking-wide text-[#EAE2D5]">
+                Search Timepieces
               </h2>
             </div>
             <div className="relative">
-              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-neutral-500" />
+              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#88827B]" />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search by study, finish, or dial..."
-                className="w-full border border-neutral-300 py-3 pl-10 pr-4 text-sm text-[#0A0A0A] placeholder:text-neutral-500 focus:border-[#0A0A0A] focus:outline-none"
+                placeholder="Search by caliber, finish, or reference..."
+                className="w-full border border-[#EAE2D5]/20 bg-[#151310] py-3 pl-10 pr-4 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
               />
             </div>
 
             {filteredWatches.length === 0 ? (
-              <p className="py-8 text-center text-sm text-neutral-600">
-                No studies matched &ldquo;{searchQuery}&rdquo;.
+              <p className="py-8 text-center text-sm text-[#88827B]">
+                No timepieces matched &ldquo;{searchQuery}&rdquo;.
               </p>
             ) : (
-              <div className="divide-y divide-neutral-200 border-t border-neutral-200">
+              <div className="divide-y divide-[#EAE2D5]/10 border-t border-[#EAE2D5]/10">
                 {filteredWatches.map((watch) => (
                   <button
                     key={watch.id}
@@ -319,26 +319,26 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                       onClose();
                       onSelectWatch(watch);
                     }}
-                    className="flex w-full items-center justify-between gap-4 py-3.5 text-left transition-colors hover:bg-neutral-50 cursor-pointer"
+                    className="flex w-full items-center justify-between gap-4 py-3.5 text-left transition-colors hover:bg-[#151310] cursor-pointer"
                   >
                     <div className="flex items-center gap-3.5">
                       <img
                         src={watch.image}
                         alt={watch.name}
                         referrerPolicy="no-referrer"
-                        className="h-14 w-14 bg-neutral-50 object-contain p-1"
+                        className="h-14 w-14 bg-[#151310] object-contain p-1"
                       />
                       <div>
-                        <p className="font-editorial text-lg font-medium text-[#0A0A0A]">
+                        <p className="font-editorial text-xl font-normal text-[#EAE2D5]">
                           {watch.name}
                         </p>
-                        <p className="text-xs text-neutral-600">
-                          {watch.collection} · {watch.subtitle}
+                        <p className="text-xs text-[#88827B]">
+                          {watch.reference} · {watch.price}
                         </p>
                       </div>
                     </div>
-                    <span className="font-ui text-xs font-semibold uppercase tracking-[0.08em] text-[#0A0A0A] whitespace-nowrap shrink-0">
-                      Details
+                    <span className="font-ui text-xs font-medium uppercase tracking-[0.14em] text-[#C7A77B] whitespace-nowrap shrink-0">
+                      Explore
                     </span>
                   </button>
                 ))}
@@ -350,10 +350,10 @@ export const InfoModal: React.FC<InfoModalProps> = ({
         {activeModal === 'craftsmanship' && (
           <div className="space-y-5">
             <div>
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
-                Movement Study
+              <p className="font-brand text-[11px] uppercase tracking-[0.24em] text-[#C7A77B]">
+                Movement Monograph
               </p>
-              <h2 className="font-editorial mt-1.5 text-3xl font-medium tracking-tight text-[#0A0A0A]">
+              <h2 className="font-editorial mt-1.5 text-3xl font-normal tracking-wide text-[#EAE2D5]">
                 Openworked Movement Architecture
               </h2>
             </div>
@@ -361,10 +361,10 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               src={studyMovementImg}
               alt="Macro study of brushed rose-gold openworked bridges, exposed interlocking gears, ruby bearings, and balance assembly"
               referrerPolicy="no-referrer"
-              className="w-full max-h-72 object-cover"
+              className="w-full max-h-72 border border-[#EAE2D5]/12 object-cover"
             />
-            <p className="font-ui text-[15px] leading-relaxed text-neutral-700">
-              A macro study of brushed rose-gold bridges with polished chamfers, dark skeletonized mainplate geometry, interlocking brass and steel gear wheels, jewel bearings, and the exposed balance assembly.
+            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#88827B]">
+              Every bridge is satin-brushed across its flat planes and beveled by hand to catch glancing bronze light, revealing the circular-grained brass gear wheels, ruby chatons, and free-sprung balance assembly beneath.
             </p>
           </div>
         )}
@@ -372,21 +372,21 @@ export const InfoModal: React.FC<InfoModalProps> = ({
         {activeModal === 'showcase' && (
           <div className="space-y-5">
             <div>
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-neutral-600">
-                Case Presentation Study
+              <p className="font-brand text-[11px] uppercase tracking-[0.24em] text-[#C7A77B]">
+                Case Profile Study
               </p>
-              <h2 className="font-editorial mt-1.5 text-3xl font-medium tracking-tight text-[#0A0A0A]">
-                Rose-Gold Case Profile
+              <h2 className="font-editorial mt-1.5 text-3xl font-normal tracking-wide text-[#EAE2D5]">
+                Sculpted Rose-Gold Silhouette
               </h2>
             </div>
             <img
               src={studyCaseImg}
               alt="Rose-gold openworked skeleton chronograph with black woven strap resting on a matte black display cushion"
               referrerPolicy="no-referrer"
-              className="w-full max-h-72 object-cover"
+              className="w-full max-h-72 border border-[#EAE2D5]/12 object-cover"
             />
-            <p className="font-ui text-[15px] leading-relaxed text-neutral-700">
-              Angled studio presentation of the sculpted rose-gold tone case profile, hollow integrated lugs, fluted crown, dual pushers, and fitted black textured woven strap resting on a matte black display cushion.
+            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#88827B]">
+              Hollowed integrated lugs reduce visual mass while framing the openworked caliber and domed sapphire crystal with sculptural clarity.
             </p>
             <button
               type="button"
@@ -394,9 +394,9 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 onClose();
                 onSelectWatch(WATCH_COLLECTION[2]);
               }}
-              className="font-ui bg-[#0A0A0A] px-6 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-white transition-colors hover:bg-neutral-800 cursor-pointer"
+              className="font-ui border border-[#C7A77B] bg-[#C7A77B] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#080807] transition-colors hover:bg-[#EAE2D5] cursor-pointer"
             >
-              Inspect Case Study
+              Explore Tourbillon Architectural
             </button>
           </div>
         )}

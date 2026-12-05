@@ -171,7 +171,7 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
       canvas.height = 720;
     }
 
-    ctx.fillStyle = '#0A0A0A';
+    ctx.fillStyle = '#080807';
     ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
   };
@@ -348,26 +348,26 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
       ref={sectionRef}
       aria-label="Continuous watch assembly and mechanism sequence"
       data-scroll-section="watch-assembly"
-      className="relative w-full border-t border-white/[0.08] bg-[#0A0A0A] text-[#F4F1EA] min-h-[215vh] md:min-h-[270vh]"
+      className="relative w-full border-t border-[#EAE2D5]/[0.08] bg-[#080807] text-[#EAE2D5] min-h-[205vh] md:min-h-[250vh]"
     >
       <div className="sticky top-0 flex min-h-[100dvh] w-full items-center overflow-x-hidden px-5 py-6 sm:px-10 sm:py-10 lg:px-14">
         <div
           ref={stageRef}
           id="watch-assembly-stage"
           data-assembly-stage="active"
-          className="mx-auto grid w-full max-w-[1280px] grid-cols-1 items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-8"
+          className="mx-auto grid w-full max-w-[1440px] grid-cols-1 items-center gap-5 sm:gap-8 lg:grid-cols-12 lg:gap-8"
         >
           {/* Left Column: Chapter Framing */}
           <div className="lg:col-span-3 z-20">
-            <p className="font-ui text-xs font-medium uppercase tracking-[0.18em] text-[#E4B889]">
-              Continuous Anatomy
+            <p className="font-brand text-[11px] font-normal uppercase tracking-[0.24em] text-[#C7A77B]">
+              Mechanical Anatomy
             </p>
-            <h2 className="font-editorial mt-2 sm:mt-3 text-[1.9rem] sm:text-4xl lg:text-[2.65rem] font-normal leading-[1.08] text-[#F4F1EA]">
+            <h3 className="font-editorial mt-2 sm:mt-3 text-[1.95rem] sm:text-4xl lg:text-[2.75rem] font-normal leading-[1.06] text-[#EAE2D5]">
               Separated to reveal{' '}
-              <em className="italic text-[#E4B889]">the caliber.</em>
-            </h2>
-            <p className="font-ui mt-2.5 sm:mt-4 text-sm sm:text-[15px] leading-relaxed text-neutral-200 max-w-[36ch]">
-              Follow the timepiece from full silhouette through exploded suspension, mechanism close-up, and clean reassembly.
+              <em className="italic text-[#C7A77B]">the caliber.</em>
+            </h3>
+            <p className="font-ui mt-2.5 sm:mt-4 text-sm sm:text-[15px] leading-relaxed text-[#88827B] max-w-[36ch]">
+              Scroll to suspend every bridge, wheel, and crystal layer in three-dimensional sequence before clean reassembly.
             </p>
           </div>
 
@@ -394,7 +394,7 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                 ) : (
                   <>
                     {!firstFrameReady && (
-                      <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#0A0A0A]">
+                      <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#080807]">
                         <img
                           src="/assets/extracted/hero-watch.png"
                           alt=""
@@ -415,10 +415,10 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                 )}
               </div>
 
-              {/* Seamless radial fade into obsidian background */}
+              {/* Seamless radial fade into deep black background */}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_92%_88%_at_50%_50%,rgba(10,10,10,0)_62%,rgba(10,10,10,0.9)_92%,#0A0A0A_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_92%_88%_at_50%_50%,rgba(8,8,7,0)_62%,rgba(8,8,7,0.92)_92%,#080807_100%)]"
               />
 
               {/* Restrained Detail Label: Dial */}
@@ -427,15 +427,15 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                 style={{ opacity: dialOpacity }}
                 className="pointer-events-none absolute left-1.5 top-1.5 sm:left-4 sm:top-4 z-20 flex items-center gap-1.5 sm:gap-2.5 transition-opacity duration-200"
               >
-                <div className="rounded-[3px] border border-white/10 bg-[#0A0A0A]/85 px-2 py-1 sm:px-2.5 sm:py-1.5 text-left">
-                  <span className="font-ui block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#E4B889]">
+                <div className="border border-[#EAE2D5]/12 bg-[#080807]/90 px-2.5 py-1.5 text-left">
+                  <span className="font-ui block text-[11px] font-medium uppercase tracking-[0.14em] text-[#C7A77B]">
                     Dial
                   </span>
-                  <span className="font-ui hidden sm:block text-xs text-neutral-200">
+                  <span className="font-ui hidden sm:block text-xs text-[#EAE2D5]/80">
                     Openworked track &amp; bridges
                   </span>
                 </div>
-                <span aria-hidden="true" className="h-px w-3 sm:w-8 bg-[#E4B889]/70" />
+                <span aria-hidden="true" className="h-px w-3 sm:w-8 bg-[#C7A77B]/70" />
               </div>
 
               {/* Restrained Detail Label: Case */}
@@ -444,12 +444,12 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                 style={{ opacity: caseOpacity }}
                 className="pointer-events-none absolute right-1.5 top-1.5 sm:right-4 sm:top-4 z-20 flex items-center gap-1.5 sm:gap-2.5 transition-opacity duration-200"
               >
-                <span aria-hidden="true" className="h-px w-3 sm:w-8 bg-[#E4B889]/70" />
-                <div className="rounded-[3px] border border-white/10 bg-[#0A0A0A]/85 px-2 py-1 sm:px-2.5 sm:py-1.5 text-right">
-                  <span className="font-ui block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#E4B889]">
+                <span aria-hidden="true" className="h-px w-3 sm:w-8 bg-[#C7A77B]/70" />
+                <div className="border border-[#EAE2D5]/12 bg-[#080807]/90 px-2.5 py-1.5 text-right">
+                  <span className="font-ui block text-[11px] font-medium uppercase tracking-[0.14em] text-[#C7A77B]">
                     Case
                   </span>
-                  <span className="font-ui hidden sm:block text-xs text-neutral-200">
+                  <span className="font-ui hidden sm:block text-xs text-[#EAE2D5]/80">
                     Stepped rose-gold bezel
                   </span>
                 </div>
@@ -461,12 +461,12 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                 style={{ opacity: strapOpacity }}
                 className="pointer-events-none absolute right-1.5 bottom-1.5 sm:right-4 sm:bottom-4 z-20 flex items-center gap-1.5 sm:gap-2.5 transition-opacity duration-200"
               >
-                <span aria-hidden="true" className="h-px w-3 sm:w-8 bg-[#E4B889]/70" />
-                <div className="rounded-[3px] border border-white/10 bg-[#0A0A0A]/85 px-2 py-1 sm:px-2.5 sm:py-1.5 text-right">
-                  <span className="font-ui block text-[11px] sm:text-xs font-semibold uppercase tracking-[0.12em] text-[#E4B889]">
+                <span aria-hidden="true" className="h-px w-3 sm:w-8 bg-[#C7A77B]/70" />
+                <div className="border border-[#EAE2D5]/12 bg-[#080807]/90 px-2.5 py-1.5 text-right">
+                  <span className="font-ui block text-[11px] font-medium uppercase tracking-[0.14em] text-[#C7A77B]">
                     Strap
                   </span>
-                  <span className="font-ui hidden sm:block text-xs text-neutral-200">
+                  <span className="font-ui hidden sm:block text-xs text-[#EAE2D5]/80">
                     Black textured woven
                   </span>
                 </div>
@@ -476,7 +476,7 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
 
           {/* Right Column: Restrained 4-Stage Sequence List */}
           <div className="lg:col-span-3 z-20">
-            <ol className="hidden lg:flex flex-col gap-5 border-l border-white/15 pl-6">
+            <ol className="hidden lg:flex flex-col gap-5 border-l border-[#EAE2D5]/12 pl-6">
               {SEQUENCE_CHAPTERS.map((layer, idx) => {
                 const isActive = idx === currentLayerIdx;
                 const isRevealed = idx <= currentLayerIdx;
@@ -487,31 +487,31 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                       isActive
                         ? 'opacity-100'
                         : isRevealed
-                          ? 'opacity-75'
-                          : 'opacity-55'
+                          ? 'opacity-70'
+                          : 'opacity-45'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden="true"
                         className={`h-px transition-all duration-300 ${
-                          isActive ? 'w-4 bg-[#E4B889]' : 'w-2 bg-white/35'
+                          isActive ? 'w-4 bg-[#C7A77B]' : 'w-2 bg-[#EAE2D5]/30'
                         }`}
                       />
                       <span
-                        className={`font-ui text-xs tabular-nums tracking-[0.08em] ${
-                          isActive ? 'text-[#E4B889] font-semibold' : 'text-neutral-300'
+                        className={`font-ui text-xs tabular-nums tracking-[0.1em] ${
+                          isActive ? 'text-[#C7A77B] font-semibold' : 'text-[#88827B]'
                         }`}
                       >
                         {layer.index}
                       </span>
-                      <span className="font-ui text-[15px] font-medium text-[#F4F1EA]">
+                      <span className="font-ui text-[15px] font-medium text-[#EAE2D5]">
                         {layer.title}
                       </span>
                     </div>
                     <p
                       className={`font-ui mt-1.5 pl-9 text-sm leading-relaxed ${
-                        isActive ? 'text-neutral-200' : 'text-neutral-300'
+                        isActive ? 'text-[#EAE2D5]/80' : 'text-[#88827B]'
                       }`}
                     >
                       {layer.detail}
@@ -522,16 +522,16 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
             </ol>
 
             {/* Mobile/Tablet concise single active stage callout */}
-            <div className="lg:hidden border-t border-white/15 pt-4">
+            <div className="lg:hidden border-t border-[#EAE2D5]/12 pt-4">
               <div className="flex items-baseline gap-3">
-                <span className="font-ui text-xs font-semibold tabular-nums tracking-[0.12em] text-[#E4B889]">
+                <span className="font-ui text-xs font-semibold tabular-nums tracking-[0.12em] text-[#C7A77B]">
                   {activeLayer.index}
                 </span>
-                <h3 className="font-ui text-base font-medium text-[#F4F1EA]">
+                <h4 className="font-ui text-base font-medium text-[#EAE2D5]">
                   {activeLayer.title}
-                </h3>
+                </h4>
               </div>
-              <p className="font-ui mt-1.5 text-[15px] leading-relaxed text-neutral-200">
+              <p className="font-ui mt-1.5 text-[15px] leading-relaxed text-[#88827B]">
                 {activeLayer.detail}
               </p>
             </div>

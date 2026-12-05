@@ -355,7 +355,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
+    renderer.toneMappingExposure = 1.08;
     renderer.setPixelRatio(
       isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
     );
@@ -375,16 +375,20 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
     pmremGenerator.dispose();
 
     // Matching restrained studio lighting + mobile warm highlight light for macro sweep
-    const hemiLight = new THREE.HemisphereLight(0xf6efe6, 0x12100e, 0.48);
+    const hemiLight = new THREE.HemisphereLight(0xf6efe6, 0x12100e, 0.52);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff0dc, 1.6);
+    const keyLight = new THREE.DirectionalLight(0xfff0dc, 1.7);
     keyLight.position.set(3.2, 4.0, 5.4);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd8e2f0, 0.85);
+    const rimLight = new THREE.DirectionalLight(0xd8e2f0, 0.9);
     rimLight.position.set(-4.2, 2.4, -3.4);
     scene.add(rimLight);
+
+    const macroBronzeFill = new THREE.PointLight(0xc7a77b, 0.95, 4.8, 2);
+    macroBronzeFill.position.set(0.65, -0.4, 1.35);
+    scene.add(macroBronzeFill);
 
     const warmSweepLight = new THREE.DirectionalLight(0xffdcb4, 0);
     warmSweepLight.position.set(-2.2, 1.5, 2.5);
@@ -538,18 +542,20 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
           dofVignetteRef.current.style.opacity = camState.dofOpacity.toFixed(3);
         }
 
-        // Restrained, reversible, scroll-linked mechanical train movement (no idle spin)
+        // Scroll-linked gear train + subtle living 4 Hz balance wheel escapement beat
         if (!reducedMotion) {
+          const elapsed = clock.elapsedTime;
           const travel = smoothedProgressRef.current;
           watchRig.animated.gears.forEach((item, idx) => {
             item.mesh.rotation.z =
-              baseGearRotZ[idx] + travel * item.speed * Math.PI * 1.6;
+              baseGearRotZ[idx] + travel * item.speed * Math.PI * 1.6 + elapsed * item.speed * 0.16;
           });
           watchRig.animated.escapementWheel.rotation.z =
-            baseEscapementZ + travel * 5.2;
+            baseEscapementZ + travel * 5.2 + elapsed * 0.45;
           watchRig.animated.balanceWheel.rotation.z =
-            Math.sin(travel * Math.PI * 14) * 0.42;
-          watchRig.animated.secondHand.rotation.z = baseSecondZ - travel * 0.65;
+            Math.sin(travel * Math.PI * 14 + elapsed * 8.4) * 0.36;
+          watchRig.animated.secondHand.rotation.z =
+            baseSecondZ - travel * 0.65 - elapsed * 0.06;
           watchRig.animated.minuteHand.rotation.z = baseMinuteZ - travel * 0.06;
           watchRig.animated.rotor.rotation.z = Math.sin(travel * Math.PI) * 0.25;
         }
@@ -600,22 +606,22 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
         id="journey-inside-time"
         ref={sectionRef}
         aria-labelledby="journey-heading"
-        className="w-full border-t border-white/[0.08] bg-[#0A0A0A] text-[#F4F1EA]"
+        className="w-full border-t border-[#EAE2D5]/[0.08] bg-[#080807] text-[#EAE2D5]"
       >
-        <div className="mx-auto grid max-w-[1280px] grid-cols-1 items-center gap-6 px-5 py-14 sm:px-10 sm:py-16 md:grid-cols-12 md:py-20 lg:px-14">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-6 px-5 py-14 sm:px-10 sm:py-16 md:grid-cols-12 md:py-20 lg:px-14">
           <div className="md:col-span-5">
-            <p className="font-ui text-xs font-medium uppercase tracking-[0.18em] text-[#E4B889]">
+            <p className="font-brand text-[11px] font-normal uppercase tracking-[0.24em] text-[#C7A77B]">
               Journey Inside Time
             </p>
-            <h2
+            <h3
               id="journey-heading"
-              className="font-editorial mt-2.5 sm:mt-3 text-[1.95rem] sm:text-4xl font-normal leading-[1.08] text-[#F4F1EA]"
+              className="font-editorial mt-2.5 sm:mt-3 text-[1.95rem] sm:text-4xl font-normal leading-[1.06] text-[#EAE2D5]"
             >
               Inside the{' '}
-              <em className="italic text-[#E4B889]">openworked caliber.</em>
-            </h2>
-            <p className="font-ui mt-3 sm:mt-4 max-w-[42ch] text-[15px] leading-relaxed text-neutral-200">
-              Presented in a refined three-quarter perspective linking the stepped rose-gold case, openworked skeleton bridges, toothed gear train, and 6-o’clock balance cage.
+              <em className="italic text-[#C7A77B]">openworked caliber.</em>
+            </h3>
+            <p className="font-ui mt-3 sm:mt-4 max-w-[42ch] text-[15px] leading-relaxed text-[#88827B]">
+              Presented in a three-quarter perspective linking the stepped rose-gold case, openworked skeleton bridges, toothed gear train, and 6-o’clock balance cage.
             </p>
           </div>
 
@@ -628,7 +634,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
               >
                 <img
                   src={posterUrl}
-                  alt="CLOFA ZANCAN openworked rose-gold skeleton chronograph"
+                  alt="CLOFA ZANCAN openworked skeleton chronograph"
                   referrerPolicy="no-referrer"
                   className="h-[78%] w-auto object-contain"
                 />
@@ -645,7 +651,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
               )}
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_85%_at_50%_50%,rgba(10,10,10,0)_58%,#0A0A0A_100%)]"
+                className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_85%_85%_at_50%_50%,rgba(8,8,7,0)_58%,#080807_100%)]"
               />
             </div>
           </div>
@@ -667,7 +673,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
       ref={sectionRef}
       aria-labelledby="journey-heading"
       data-scroll-section="journey-inside-time"
-      className="relative w-full border-t border-white/[0.08] bg-[#0A0A0A] text-[#F4F1EA] min-h-[340vh]"
+      className="relative w-full border-t border-[#EAE2D5]/[0.08] bg-[#080807] text-[#EAE2D5] min-h-[340vh]"
     >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
         {/* Full-bleed 3D Macro Camera Stage */}
@@ -680,7 +686,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
           >
             <img
               src={posterUrl}
-              alt="CLOFA ZANCAN rose-gold skeleton chronograph"
+              alt="CLOFA ZANCAN skeleton chronograph"
               referrerPolicy="no-referrer"
               className="h-[70vh] w-auto object-contain"
             />
@@ -702,33 +708,33 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
             ref={dofVignetteRef}
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(10,10,10,0)_36%,rgba(10,10,10,0.86)_88%,#0A0A0A_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(8,8,7,0)_36%,rgba(8,8,7,0.86)_88%,#080807_100%)]"
           />
 
           {/* Ambient dark radial edge blend */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_92%_90%_at_50%_50%,rgba(10,10,10,0)_62%,rgba(10,10,10,0.92)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_92%_90%_at_50%_50%,rgba(8,8,7,0)_62%,rgba(8,8,7,0.92)_100%)]"
           />
 
           {/* Left-edge gradient scrim keeping titles and beat captions legible over zoomed dial geometry */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[48%] bg-gradient-to-r from-[#0A0A0A]/90 via-[#0A0A0A]/55 to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[48%] bg-gradient-to-r from-[#080807]/90 via-[#080807]/55 to-transparent"
           />
 
           {/* Editorial Overlay: Top-Left Section Title + Crossfading Chapter Beat */}
-          <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-[1280px] flex-col justify-between px-6 py-12 sm:px-10 lg:px-14">
+          <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-[1440px] flex-col justify-between px-6 py-20 sm:px-10 lg:px-14">
             <div className="pt-4">
-              <p className="font-ui text-xs font-medium uppercase tracking-[0.2em] text-[#E4B889]">
+              <p className="font-brand text-[11px] font-normal uppercase tracking-[0.24em] text-[#C7A77B]">
                 Journey Inside Time
               </p>
-              <h2
+              <h3
                 id="journey-heading"
-                className="font-editorial mt-2 text-2xl sm:text-3xl font-normal tracking-[0.02em] text-[#F4F1EA]"
+                className="font-editorial mt-2 text-2xl sm:text-3xl font-normal tracking-[0.02em] text-[#EAE2D5]"
               >
                 Caliber in Depth
-              </h2>
+              </h3>
             </div>
 
             {/* Bottom-Left Crossfading Beat Caption + Subtle Progress Rule */}
@@ -745,14 +751,14 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
                       }}
                       className="absolute bottom-0 left-0 right-0"
                     >
-                      <p className="font-ui text-xs font-medium uppercase tracking-[0.18em] text-[#E4B889]">
+                      <p className="font-brand text-[11px] font-normal uppercase tracking-[0.22em] text-[#C7A77B]">
                         {beat.eyebrow}
                       </p>
-                      <h3 className="font-editorial mt-1.5 text-3xl lg:text-[2.25rem] font-normal leading-[1.08] text-[#F4F1EA]">
+                      <h4 className="font-editorial mt-1.5 text-3xl lg:text-[2.25rem] font-normal leading-[1.08] text-[#EAE2D5]">
                         {beat.headline}{' '}
-                        <em className="italic text-[#E4B889]">{beat.accent}</em>
-                      </h3>
-                      <p className="font-ui mt-2 text-[15px] leading-relaxed text-neutral-200">
+                        <em className="italic text-[#C7A77B]">{beat.accent}</em>
+                      </h4>
+                      <p className="font-ui mt-2 text-[15px] leading-relaxed text-[#EAE2D5]/80">
                         {beat.body}
                       </p>
                     </div>
@@ -767,10 +773,10 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
                     key={beat.id}
                     className={`h-px transition-all duration-300 ${
                       idx === currentIdx
-                        ? 'w-10 bg-[#E4B889]'
+                        ? 'w-10 bg-[#C7A77B]'
                         : idx < currentIdx
-                          ? 'w-5 bg-[#E4B889]/45'
-                          : 'w-5 bg-white/25'
+                          ? 'w-5 bg-[#C7A77B]/45'
+                          : 'w-5 bg-[#EAE2D5]/25'
                     }`}
                   />
                 ))}

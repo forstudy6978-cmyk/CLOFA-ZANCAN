@@ -227,7 +227,7 @@ export const Watch3DProvider: React.FC<Watch3DProviderProps> = ({
 
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.0;
+    renderer.toneMappingExposure = 1.08;
     renderer.setPixelRatio(
       isSoftwareGl ? 1 : Math.min(window.devicePixelRatio || 1, 2)
     );
@@ -248,17 +248,21 @@ export const Watch3DProvider: React.FC<Watch3DProviderProps> = ({
     scene.environment = envTarget.texture;
     pmremGenerator.dispose();
 
-    // Restrained studio 3-point lighting + softbox strip
-    const hemiLight = new THREE.HemisphereLight(0xf6efe6, 0x12100e, 0.48);
+    // Restrained studio 3-point lighting + softbox strip + champagne catchlight
+    const hemiLight = new THREE.HemisphereLight(0xf6efe6, 0x12100e, 0.52);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff0dc, 1.65);
+    const keyLight = new THREE.DirectionalLight(0xfff0dc, 1.72);
     keyLight.position.set(3.4, 4.2, 5.6);
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xd8e2f0, 0.85);
+    const rimLight = new THREE.DirectionalLight(0xd8e2f0, 0.9);
     rimLight.position.set(-4.2, 2.4, -3.4);
     scene.add(rimLight);
+
+    const bronzeAccent = new THREE.PointLight(0xc7a77b, 0.9, 6, 2);
+    bronzeAccent.position.set(1.2, -0.6, 2.2);
+    scene.add(bronzeAccent);
 
     if (!isSoftwareGl) {
       RectAreaLightUniformsLib.init();

@@ -3,13 +3,21 @@
 @layer base {
   :root {
     --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-    --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-brand: "Cinzel", Georgia, serif;
+    --font-sans: "Manrope", -apple-system, BlinkMacSystemFont, sans-serif;
+
+    --cz-black: #080807;
+    --cz-charcoal: #151310;
+    --cz-bronze: #9A7250;
+    --cz-gold: #C7A77B;
+    --cz-ivory: #EAE2D5;
+    --cz-grey: #88827B;
   }
 
   html {
     scroll-behavior: smooth;
-    background-color: #0a0a0a;
-    color: #f4f1ea;
+    background-color: #080807;
+    color: #EAE2D5;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
@@ -18,9 +26,14 @@
   body {
     margin: 0;
     padding: 0;
-    background-color: #0a0a0a;
-    color: #f4f1ea;
-    overflow-x: hidden;
+    background-color: #080807;
+    color: #EAE2D5;
+    overflow-x: clip;
+  }
+
+  ::selection {
+    background-color: rgba(199, 167, 123, 0.28);
+    color: #EAE2D5;
   }
 }
 
@@ -28,6 +41,45 @@
   font-family: var(--font-serif);
 }
 
+.font-brand {
+  font-family: var(--font-brand);
+}
+
 .font-ui {
   font-family: var(--font-sans);
+}
+
+@keyframes cz-halo-pulse {
+  0%, 100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.96;
+    transform: scale(1.018);
+  }
+}
+
+@keyframes cz-watch-float {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -7px, 0);
+  }
+}
+
+.cz-halo-breathe {
+  animation: cz-halo-pulse 6.5s ease-in-out infinite;
+}
+
+.cz-watch-float {
+  animation: cz-watch-float 7.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cz-halo-breathe,
+  .cz-watch-float {
+    animation: none !important;
+  }
 }
