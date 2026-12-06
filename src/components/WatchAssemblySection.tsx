@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import chronographeRoseImg from '../assets/images/chronographe_rose_watch.png';
 
 export interface WatchAssemblySectionProps {
   onProgressChange?: (progress: number) => void;
@@ -10,8 +11,9 @@ const MID_OPEN_FRAME = 87; // frame_088.jpg
 const EXPLODED_FRAME = 11; // frame_012.jpg
 const MECHANISM_FRAME = 46; // frame_047.jpg (exposed movement angle)
 
+const BASE_PREFIX = (import.meta.env.BASE_URL || '/').replace(/\/?$/, '/');
 const FRAME_SRC = (index: number) =>
-  `/assets/assembly-frames/frame_${String(index + 1).padStart(3, '0')}.jpg`;
+  `${BASE_PREFIX}assets/assembly-frames/frame_${String(index + 1).padStart(3, '0')}.jpg`;
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
 
@@ -348,7 +350,7 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
       ref={sectionRef}
       aria-label="Continuous watch assembly and mechanism sequence"
       data-scroll-section="watch-assembly"
-      className="relative w-full border-t border-[#EAE2D5]/[0.08] bg-[#080807] text-[#EAE2D5] min-h-[205vh] md:min-h-[250vh]"
+      className="relative w-full border-t border-[#EAE2D5]/[0.08] bg-[#080807] text-[#EAE2D5] min-h-[175vh] md:min-h-[205vh]"
     >
       <div className="sticky top-0 flex min-h-[100dvh] w-full items-center overflow-x-hidden px-5 py-6 sm:px-10 sm:py-10 lg:px-14">
         <div
@@ -366,7 +368,7 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
               Separated to reveal{' '}
               <em className="italic text-[#C7A77B]">the caliber.</em>
             </h3>
-            <p className="font-ui mt-2.5 sm:mt-4 text-sm sm:text-[15px] leading-relaxed text-[#88827B] max-w-[36ch]">
+            <p className="font-ui mt-2.5 sm:mt-4 text-[15px] sm:text-base leading-relaxed text-[#D4CDC2] max-w-[36ch]">
               Scroll to suspend every bridge, wheel, and crystal layer in three-dimensional sequence before clean reassembly.
             </p>
           </div>
@@ -385,9 +387,8 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                 {loadFailed ? (
                   <div className="flex flex-col items-center justify-center p-6">
                     <img
-                      src="/assets/extracted/hero-watch.png"
+                      src={chronographeRoseImg}
                       alt="Rose gold skeleton chronograph wristwatch"
-                      referrerPolicy="no-referrer"
                       className="h-64 sm:h-80 w-auto object-contain"
                     />
                   </div>
@@ -396,10 +397,9 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                     {!firstFrameReady && (
                       <div className="absolute inset-0 z-10 flex items-center justify-center bg-[#080807]">
                         <img
-                          src="/assets/extracted/hero-watch.png"
+                          src={chronographeRoseImg}
                           alt=""
                           aria-hidden="true"
-                          referrerPolicy="no-referrer"
                           className="h-48 sm:h-64 w-auto object-contain opacity-30"
                         />
                       </div>
@@ -487,20 +487,20 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                       isActive
                         ? 'opacity-100'
                         : isRevealed
-                          ? 'opacity-70'
-                          : 'opacity-45'
+                          ? 'opacity-85'
+                          : 'opacity-70'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <span
                         aria-hidden="true"
                         className={`h-px transition-all duration-300 ${
-                          isActive ? 'w-4 bg-[#C7A77B]' : 'w-2 bg-[#EAE2D5]/30'
+                          isActive ? 'w-4 bg-[#C7A77B]' : 'w-2 bg-[#EAE2D5]/40'
                         }`}
                       />
                       <span
                         className={`font-ui text-xs tabular-nums tracking-[0.1em] ${
-                          isActive ? 'text-[#C7A77B] font-semibold' : 'text-[#88827B]'
+                          isActive ? 'text-[#C7A77B] font-semibold' : 'text-[#C9C1B5]'
                         }`}
                       >
                         {layer.index}
@@ -511,7 +511,7 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                     </div>
                     <p
                       className={`font-ui mt-1.5 pl-9 text-sm leading-relaxed ${
-                        isActive ? 'text-[#EAE2D5]/80' : 'text-[#88827B]'
+                        isActive ? 'text-[#EAE2D5]' : 'text-[#D2CBC0]'
                       }`}
                     >
                       {layer.detail}
@@ -531,7 +531,7 @@ export const WatchAssemblySection: React.FC<WatchAssemblySectionProps> = ({
                   {activeLayer.title}
                 </h4>
               </div>
-              <p className="font-ui mt-1.5 text-[15px] leading-relaxed text-[#88827B]">
+              <p className="font-ui mt-1.5 text-[15px] leading-relaxed text-[#D4CDC2]">
                 {activeLayer.detail}
               </p>
             </div>

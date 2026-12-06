@@ -12,6 +12,7 @@ interface JourneyInsideTimeSectionProps {
   posterUrl: string;
   bandVariant: BandVariant;
   paused?: boolean;
+  onOpenConfigurator?: () => void;
 }
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -72,19 +73,19 @@ interface CameraState {
 function evaluateJourneyCamera(p: number, baseCrystalOpacity: number): CameraState {
   const c = clamp01(p);
 
-  // Beat 1 (0.00 -> 0.18): Complete watch centered, smoothly enlarging toward dial
+  // Beat 1 (0.00 -> 0.18): Complete watch framed large on the right-center, smoothly enlarging toward dial
   if (c < 0.18) {
     const t = smoothstep01(c / 0.18);
     return {
-      camX: 0,
+      camX: lerp(-0.34, -0.14, t),
       camY: lerp(0.04, 0.03, t),
-      camZ: lerp(6.15, 2.75, t),
-      lookX: 0,
+      camZ: lerp(4.55, 2.2, t),
+      lookX: lerp(-0.34, -0.12, t),
       lookY: lerp(0.04, 0.02, t),
       lookZ: 0,
       fov: 32,
       rotX: lerp(0.03, 0.02, t),
-      rotY: 0,
+      rotY: lerp(-0.1, 0, t),
       crystalOpacity: baseCrystalOpacity,
       sweepX: -2.2,
       sweepY: 1.5,
@@ -98,10 +99,10 @@ function evaluateJourneyCamera(p: number, baseCrystalOpacity: number): CameraSta
     const t = smoothstep01((c - 0.18) / 0.24);
     const crystalFade = smoothstep01((c - 0.24) / 0.15);
     return {
-      camX: lerp(0, -0.035, t),
+      camX: lerp(-0.14, -0.05, t),
       camY: lerp(0.03, -0.085, t),
-      camZ: lerp(2.75, 0.56, t),
-      lookX: lerp(0, 0.01, t),
+      camZ: lerp(2.2, 0.54, t),
+      lookX: lerp(-0.12, 0.01, t),
       lookY: lerp(0.02, -0.075, t),
       lookZ: lerp(0, 0.03, t),
       fov: lerp(32, 28, t),
@@ -118,10 +119,10 @@ function evaluateJourneyCamera(p: number, baseCrystalOpacity: number): CameraSta
   // Beat 3 (0.42 -> 0.66): Macro dwell across gears & balance cage with soft warm highlight sweep
   if (c < 0.66) {
     const t = smoothstep01((c - 0.42) / 0.24);
-    const arcZ = 0.56 - Math.sin(t * Math.PI) * 0.055;
+    const arcZ = 0.54 - Math.sin(t * Math.PI) * 0.055;
     const bell = Math.sin(t * Math.PI);
     return {
-      camX: lerp(-0.035, 0.04, t),
+      camX: lerp(-0.05, 0.04, t),
       camY: lerp(-0.085, -0.105, t),
       camZ: arcZ,
       lookX: lerp(0.01, -0.01, t),
@@ -143,15 +144,15 @@ function evaluateJourneyCamera(p: number, baseCrystalOpacity: number): CameraSta
     const t = smoothstep01((c - 0.66) / 0.19);
     const crystalReturn = smoothstep01((c - 0.68) / 0.14);
     return {
-      camX: lerp(0.04, 0, t),
+      camX: lerp(0.04, -0.22, t),
       camY: lerp(-0.105, 0.03, t),
-      camZ: lerp(0.56, 3.85, t),
-      lookX: lerp(-0.01, 0, t),
+      camZ: lerp(0.54, 3.4, t),
+      lookX: lerp(-0.01, -0.22, t),
       lookY: lerp(-0.09, 0.03, t),
       lookZ: lerp(0.03, 0, t),
       fov: lerp(28, 32, t),
       rotX: lerp(0.05, -0.05, t),
-      rotY: lerp(-0.05, 0.22, t),
+      rotY: lerp(-0.05, 0.2, t),
       crystalOpacity: lerp(0.018, baseCrystalOpacity, crystalReturn),
       sweepX: lerp(2.1, 2.5, t),
       sweepY: lerp(-0.4, -0.6, t),
@@ -163,15 +164,15 @@ function evaluateJourneyCamera(p: number, baseCrystalOpacity: number): CameraSta
   // Beat 5 (0.85 -> 1.00): Settle cleanly on complete watch in refined three-quarter view
   const t = smoothstep01((c - 0.85) / 0.15);
   return {
-    camX: 0,
+    camX: lerp(-0.22, -0.34, t),
     camY: lerp(0.03, 0.04, t),
-    camZ: lerp(3.85, 5.75, t),
-    lookX: 0,
+    camZ: lerp(3.4, 4.35, t),
+    lookX: lerp(-0.22, -0.34, t),
     lookY: lerp(0.03, 0.04, t),
     lookZ: 0,
     fov: 32,
-    rotX: lerp(-0.05, -0.12, t),
-    rotY: lerp(0.22, 0.46, t),
+    rotX: lerp(-0.05, -0.1, t),
+    rotY: lerp(0.2, 0.42, t),
     crystalOpacity: baseCrystalOpacity,
     sweepX: 2.5,
     sweepY: -0.6,
@@ -224,20 +225,11 @@ const JOURNEY_CAPTIONS: JourneyCaption[] = [
   },
 ];
 
-function computeCaptionOpacity(p: number, start: number, end: number): number {
-  const span = 0.055;
-  if (p < start || p > end) return 0;
-  if (start === 0 && p < end - span) return 1;
-  if (end > 1 && p > start + span) return 1;
-  if (p < start + span) return smoothstep01((p - start) / span);
-  if (p > end - span) return 1 - smoothstep01((p - (end - span)) / span);
-  return 1;
-}
-
 export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> = ({
   posterUrl,
   bandVariant,
   paused = false,
+  onOpenConfigurator,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const mountRef = useRef<HTMLDivElement | null>(null);
@@ -415,7 +407,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
       );
       watchRigRef.current = watchRig;
       watchRig.root.position.set(0, 0.04, 0);
-      watchRig.root.scale.setScalar(0.84);
+      watchRig.root.scale.setScalar(1.02);
       watchPivot.add(watchRig.root);
 
       if (!isSoftwareGl) {
@@ -620,7 +612,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
               Inside the{' '}
               <em className="italic text-[#C7A77B]">openworked caliber.</em>
             </h3>
-            <p className="font-ui mt-3 sm:mt-4 max-w-[42ch] text-[15px] leading-relaxed text-[#88827B]">
+            <p className="font-ui mt-3 sm:mt-4 max-w-[42ch] text-[15px] sm:text-base leading-relaxed text-[#D4CDC2]">
               Presented in a three-quarter perspective linking the stepped rose-gold case, openworked skeleton bridges, toothed gear train, and 6-o’clock balance cage.
             </p>
           </div>
@@ -666,6 +658,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
   );
   const currentIdx =
     activeChapterIdx === -1 ? JOURNEY_CAPTIONS.length - 1 : activeChapterIdx;
+  const activeBeat = JOURNEY_CAPTIONS[currentIdx];
 
   return (
     <section
@@ -673,9 +666,19 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
       ref={sectionRef}
       aria-labelledby="journey-heading"
       data-scroll-section="journey-inside-time"
-      className="relative w-full border-t border-[#EAE2D5]/[0.08] bg-[#080807] text-[#EAE2D5] min-h-[340vh]"
+      className="relative w-full border-t border-[#EAE2D5]/[0.08] bg-[#080807] text-[#EAE2D5] min-h-[225vh]"
     >
       <div className="sticky top-0 flex h-screen w-full items-center justify-center overflow-hidden">
+        {/* Warm Atmospheric Radial Glow Behind Watch */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            background:
+              'radial-gradient(circle at 64% 50%, rgba(154,114,80,0.22) 0%, rgba(21,19,16,0.34) 36%, rgba(8,8,7,0.96) 72%)',
+          }}
+        />
+
         {/* Full-bleed 3D Macro Camera Stage */}
         <div className="relative h-full w-full">
           {/* Loading / WebGL Fallback */}
@@ -688,7 +691,7 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
               src={posterUrl}
               alt="CLOFA ZANCAN skeleton chronograph"
               referrerPolicy="no-referrer"
-              className="h-[70vh] w-auto object-contain"
+              className="h-[74vh] w-auto object-contain"
             />
           </div>
 
@@ -708,78 +711,83 @@ export const JourneyInsideTimeSection: React.FC<JourneyInsideTimeSectionProps> =
             ref={dofVignetteRef}
             aria-hidden="true"
             style={{ opacity: 0 }}
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(8,8,7,0)_36%,rgba(8,8,7,0.86)_88%,#080807_100%)]"
-          />
-
-          {/* Ambient dark radial edge blend */}
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_92%_90%_at_50%_50%,rgba(8,8,7,0)_62%,rgba(8,8,7,0.92)_100%)]"
+            className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(8,8,7,0)_38%,rgba(8,8,7,0.84)_88%,#080807_100%)]"
           />
 
           {/* Left-edge gradient scrim keeping titles and beat captions legible over zoomed dial geometry */}
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[48%] bg-gradient-to-r from-[#080807]/90 via-[#080807]/55 to-transparent"
+            className="pointer-events-none absolute inset-y-0 left-0 w-full md:w-[50%] bg-gradient-to-r from-[#080807]/95 via-[#080807]/72 to-transparent"
           />
 
-          {/* Editorial Overlay: Top-Left Section Title + Crossfading Chapter Beat */}
-          <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-[1440px] flex-col justify-between px-6 py-20 sm:px-10 lg:px-14">
-            <div className="pt-4">
-              <p className="font-brand text-[11px] font-normal uppercase tracking-[0.24em] text-[#C7A77B]">
-                Journey Inside Time
-              </p>
-              <h3
-                id="journey-heading"
-                className="font-editorial mt-2 text-2xl sm:text-3xl font-normal tracking-[0.02em] text-[#EAE2D5]"
-              >
-                Caliber in Depth
-              </h3>
-            </div>
-
-            {/* Bottom-Left Crossfading Beat Caption + Subtle Progress Rule */}
-            <div className="relative flex flex-col gap-5 pb-2 md:max-w-sm">
-              <div className="relative min-h-[132px]">
-                {JOURNEY_CAPTIONS.map((beat) => {
-                  const op = computeCaptionOpacity(progress, beat.range[0], beat.range[1]);
-                  return (
-                    <div
-                      key={beat.id}
-                      style={{
-                        opacity: op,
-                        transform: `translate3d(0, ${(1 - op) * 8}px, 0)`,
-                      }}
-                      className="absolute bottom-0 left-0 right-0"
-                    >
-                      <p className="font-brand text-[11px] font-normal uppercase tracking-[0.22em] text-[#C7A77B]">
-                        {beat.eyebrow}
-                      </p>
-                      <h4 className="font-editorial mt-1.5 text-3xl lg:text-[2.25rem] font-normal leading-[1.08] text-[#EAE2D5]">
-                        {beat.headline}{' '}
-                        <em className="italic text-[#C7A77B]">{beat.accent}</em>
-                      </h4>
-                      <p className="font-ui mt-2 text-[15px] leading-relaxed text-[#EAE2D5]/80">
-                        {beat.body}
-                      </p>
-                    </div>
-                  );
-                })}
+          {/* Editorial Overlay: Balanced Left Editorial Column Always Visible On Screen */}
+          <div className="pointer-events-none absolute inset-0 mx-auto flex max-w-[1440px] flex-col justify-center px-6 py-16 sm:px-10 lg:px-14">
+            <div className="pointer-events-auto max-w-md space-y-6">
+              <div>
+                <p className="font-brand text-[11px] font-normal uppercase tracking-[0.26em] text-[#C7A77B]">
+                  Journey Inside Time
+                </p>
+                <h3
+                  id="journey-heading"
+                  className="font-editorial mt-2.5 text-3xl sm:text-4xl font-normal tracking-[0.02em] text-[#EAE2D5]"
+                >
+                  Caliber in Depth
+                </h3>
               </div>
 
-              {/* Minimal 4-segment hairline phase track */}
-              <div className="flex items-center gap-2" aria-hidden="true">
-                {JOURNEY_CAPTIONS.map((beat, idx) => (
-                  <span
-                    key={beat.id}
-                    className={`h-px transition-all duration-300 ${
-                      idx === currentIdx
-                        ? 'w-10 bg-[#C7A77B]'
-                        : idx < currentIdx
-                          ? 'w-5 bg-[#C7A77B]/45'
-                          : 'w-5 bg-[#EAE2D5]/25'
-                    }`}
-                  />
-                ))}
+              <div className="border-l-2 border-[#C7A77B]/60 pl-5">
+                <p className="font-brand text-xs font-normal uppercase tracking-[0.2em] text-[#C7A77B]">
+                  {activeBeat.eyebrow}
+                </p>
+                <h4 className="font-editorial mt-2 text-3xl lg:text-[2.45rem] font-normal leading-[1.06] text-[#EAE2D5]">
+                  {activeBeat.headline}{' '}
+                  <em className="italic text-[#C7A77B]">{activeBeat.accent}</em>
+                </h4>
+                <p className="font-ui mt-3 text-[15px] sm:text-base leading-relaxed text-[#D8D1C6]">
+                  {activeBeat.body}
+                </p>
+              </div>
+
+              <div className="grid grid-cols-3 gap-4 border-t border-[#EAE2D5]/12 pt-4">
+                <div>
+                  <span className="font-editorial block text-xl text-[#C7A77B] tabular-nums">312</span>
+                  <span className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#C9C1B5]">Components</span>
+                </div>
+                <div>
+                  <span className="font-editorial block text-xl text-[#C7A77B] tabular-nums">28,800</span>
+                  <span className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#C9C1B5]">vph Beat</span>
+                </div>
+                <div>
+                  <span className="font-editorial block text-xl text-[#C7A77B] tabular-nums">72H</span>
+                  <span className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#C9C1B5]">Reserve</span>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center gap-5 pt-1">
+                <div className="flex items-center gap-2" aria-hidden="true">
+                  {JOURNEY_CAPTIONS.map((beat, idx) => (
+                    <span
+                      key={beat.id}
+                      className={`h-px transition-all duration-300 ${
+                        idx === currentIdx
+                          ? 'w-10 bg-[#C7A77B]'
+                          : idx < currentIdx
+                            ? 'w-5 bg-[#C7A77B]/55'
+                            : 'w-5 bg-[#EAE2D5]/30'
+                      }`}
+                    />
+                  ))}
+                </div>
+
+                {onOpenConfigurator && (
+                  <button
+                    type="button"
+                    onClick={onOpenConfigurator}
+                    className="hidden md:inline-flex font-ui border border-[#C7A77B]/65 bg-[#151310] px-4 py-2 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C7A77B] transition-colors hover:border-[#C7A77B] hover:bg-[#C7A77B] hover:text-[#080807] cursor-pointer"
+                  >
+                    Open 3D Configurator
+                  </button>
+                )}
               </div>
             </div>
           </div>

@@ -85,7 +85,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
           type="button"
           onClick={onClose}
           aria-label="Close dialog"
-          className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center border border-[#EAE2D5]/15 text-[#88827B] transition-colors hover:border-[#C7A77B] hover:text-[#EAE2D5] cursor-pointer"
+          className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center border border-[#EAE2D5]/20 text-[#D2CBC0] transition-colors hover:border-[#C7A77B] hover:text-[#EAE2D5] cursor-pointer"
         >
           <X className="h-4 w-4" />
         </button>
@@ -100,25 +100,25 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 About CLOFA ZANCAN
               </h2>
             </div>
-            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#EAE2D5]/80">
+            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#D4CDC2]">
               CLOFA ZANCAN unites nocturnal architectural restraint with openworked Swiss mechanical watchmaking. Every timepiece is built around unobstructed light paths through hand-beveled bridges, twin mainspring barrels, and dark brushed titanium or 18k rose gold.
             </p>
             <div className="grid grid-cols-1 gap-6 border-t border-[#EAE2D5]/12 pt-6 sm:grid-cols-3">
               <div>
                 <p className="font-editorial text-2xl font-normal text-[#C7A77B]">312 Parts</p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#88827B]">
+                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C9C1B5]">
                   Hand-Finished Architecture
                 </p>
               </div>
               <div>
                 <p className="font-editorial text-2xl font-normal text-[#C7A77B]">Skeleton Dial</p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#88827B]">
+                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C9C1B5]">
                   Exposed Chronograph Train
                 </p>
               </div>
               <div>
                 <p className="font-editorial text-2xl font-normal text-[#C7A77B]">72 Hours</p>
-                <p className="mt-1 text-[11px] uppercase tracking-[0.14em] text-[#88827B]">
+                <p className="mt-1 text-xs uppercase tracking-[0.14em] text-[#C9C1B5]">
                   Twin-Barrel Reserve
                 </p>
               </div>
@@ -147,7 +147,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                       {service.scope}
                     </span>
                   </div>
-                  <p className="font-ui mt-1.5 text-sm leading-relaxed text-[#88827B]">
+                  <p className="font-ui mt-1.5 text-sm leading-relaxed text-[#D4CDC2]">
                     {service.description}
                   </p>
                 </div>
@@ -182,7 +182,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                       />
                     </div>
                     <div>
-                      <p className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#9A7250]">
+                      <p className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#C7A77B]">
                         {watch.reference} · {watch.price}
                       </p>
                       <h3 className="font-editorial mt-0.5 text-2xl font-normal text-[#EAE2D5]">
@@ -216,7 +216,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               <h2 className="font-editorial mt-2 text-3xl font-normal tracking-wide text-[#EAE2D5]">
                 Schedule a Private Viewing
               </h2>
-              <p className="mt-2 text-sm leading-relaxed text-[#88827B]">
+              <p className="mt-2 text-sm leading-relaxed text-[#D4CDC2]">
                 Connect with our Geneva or Milan salon for caliber specifications, strap fittings, and numbered edition availability.
               </p>
             </div>
@@ -229,7 +229,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                 <p className="font-editorial mt-4 text-2xl font-normal text-[#EAE2D5]">
                   Concierge Request Logged
                 </p>
-                <p className="mt-1 text-sm text-[#88827B]">
+                <p className="mt-1 text-sm text-[#D4CDC2]">
                   Thank you, {contactName}. Our salon director will reply to {contactEmail} shortly.
                 </p>
                 <button
@@ -254,7 +254,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                     value={contactName}
                     onChange={(e) => setContactName(e.target.value)}
                     placeholder="Full Name"
-                    className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
+                    className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#A8A095] focus:border-[#C7A77B] focus:outline-none"
                   />
                   <input
                     type="email"
@@ -262,7 +262,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                     value={contactEmail}
                     onChange={(e) => setContactEmail(e.target.value)}
                     placeholder="Email Address"
-                    className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
+                    className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#A8A095] focus:border-[#C7A77B] focus:outline-none"
                   />
                 </div>
                 <textarea
@@ -270,7 +270,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                   value={contactNotes}
                   onChange={(e) => setContactNotes(e.target.value)}
                   placeholder="Preferred timepiece reference or salon city (Geneva / Milan)"
-                  className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
+                  className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#A8A095] focus:border-[#C7A77B] focus:outline-none"
                 />
                 <button
                   type="submit"
@@ -294,19 +294,19 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               </h2>
             </div>
             <div className="relative">
-              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#88827B]" />
+              <SearchIcon className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#C9C1B5]" />
               <input
                 type="text"
                 autoFocus
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search by caliber, finish, or reference..."
-                className="w-full border border-[#EAE2D5]/20 bg-[#151310] py-3 pl-10 pr-4 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
+                className="w-full border border-[#EAE2D5]/20 bg-[#151310] py-3 pl-10 pr-4 text-sm text-[#EAE2D5] placeholder:text-[#A8A095] focus:border-[#C7A77B] focus:outline-none"
               />
             </div>
 
             {filteredWatches.length === 0 ? (
-              <p className="py-8 text-center text-sm text-[#88827B]">
+              <p className="py-8 text-center text-sm text-[#D4CDC2]">
                 No timepieces matched &ldquo;{searchQuery}&rdquo;.
               </p>
             ) : (
@@ -332,7 +332,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
                         <p className="font-editorial text-xl font-normal text-[#EAE2D5]">
                           {watch.name}
                         </p>
-                        <p className="text-xs text-[#88827B]">
+                        <p className="text-xs text-[#C9C1B5]">
                           {watch.reference} · {watch.price}
                         </p>
                       </div>
@@ -363,7 +363,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               referrerPolicy="no-referrer"
               className="w-full max-h-72 border border-[#EAE2D5]/12 object-cover"
             />
-            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#88827B]">
+            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#D4CDC2]">
               Every bridge is satin-brushed across its flat planes and beveled by hand to catch glancing bronze light, revealing the circular-grained brass gear wheels, ruby chatons, and free-sprung balance assembly beneath.
             </p>
           </div>
@@ -385,7 +385,7 @@ export const InfoModal: React.FC<InfoModalProps> = ({
               referrerPolicy="no-referrer"
               className="w-full max-h-72 border border-[#EAE2D5]/12 object-cover"
             />
-            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#88827B]">
+            <p className="font-ui text-sm sm:text-[15px] leading-relaxed text-[#D4CDC2]">
               Hollowed integrated lugs reduce visual mass while framing the openworked caliber and domed sapphire crystal with sculptural clarity.
             </p>
             <button

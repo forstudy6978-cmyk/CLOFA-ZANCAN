@@ -1,5 +1,7 @@
 import { BandVariant } from '../three/WatchModelBuilder';
 import studyCaseImg from '../assets/images/case_presentation_macro_1795544035684.jpg';
+import nocturneHeroImg from '../assets/images/nocturne_squelette_hero.png';
+import chronographeRoseImg from '../assets/images/chronographe_rose_watch.png';
 
 export interface WatchModel {
   id: string;
@@ -27,8 +29,7 @@ export interface BandOption {
   note: string;
 }
 
-export const HERO_WATCH_IMAGE =
-  '/assets/aistudio/25443434-9144-4a89-98b0-290aecef90a9_8ee9dd44.png';
+export const HERO_WATCH_IMAGE = nocturneHeroImg;
 
 export const BAND_OPTIONS: BandOption[] = [
   {
@@ -59,7 +60,7 @@ export const WATCH_COLLECTION: WatchModel[] = [
     name: 'Nocturne Squelette',
     collection: 'Signature Caliber',
     subtitle: 'Brushed Anthracite Titanium & Warm Bronze Bridges',
-    price: 'CHF 48,500',
+    price: 'From €48,500',
     caliber: 'Calibre CZ-01 Automatic',
     powerReserve: '72 Hours',
     caseFinish: '41mm Satin-Brushed Titanium & Mirror-Beveled Flanks',
@@ -78,7 +79,7 @@ export const WATCH_COLLECTION: WatchModel[] = [
     name: 'Chronographe d’Or Rose',
     collection: 'Grand Chronographe',
     subtitle: '18k Rose Gold Openworked Dual-Register',
-    price: 'CHF 62,000',
+    price: 'From €62,000',
     caliber: 'Calibre CZ-02 Column-Wheel',
     powerReserve: '68 Hours',
     caseFinish: '18k Brushed Rose Gold Case, Dual Pushers & Fluted Crown',
@@ -87,7 +88,7 @@ export const WATCH_COLLECTION: WatchModel[] = [
     strapStyle: 'Black Textured Technical Woven Strap',
     description:
       'Sculpted 18k rose gold frames a deep anthracite skeletonized dial with twin chronograph registers and an uninterrupted view of the oscillating cage.',
-    image: '/assets/extracted/hero-watch.png',
+    image: chronographeRoseImg,
     imageMode: 'cutout',
   },
   {
@@ -96,7 +97,7 @@ export const WATCH_COLLECTION: WatchModel[] = [
     name: 'Tourbillon Architectural',
     collection: 'Atelier Edition',
     subtitle: 'Hollowed Integrated Lugs & Curved Sapphire',
-    price: 'CHF 54,200',
+    price: 'From €54,200',
     caliber: 'Calibre CZ-03 Manual Wind',
     powerReserve: '80 Hours',
     caseFinish: 'Hand-Brushed Rose Gold Lateral Case & Hollowed Lugs',

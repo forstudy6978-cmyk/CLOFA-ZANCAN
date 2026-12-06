@@ -30,13 +30,12 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
 
     const ctx = gsap.context(() => {
       gsap.from(ctaInnerRef.current, {
-        y: 30,
-        opacity: 0,
-        duration: 0.95,
+        y: 20,
+        duration: 0.8,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: ctaInnerRef.current,
-          start: 'top 84%',
+          start: 'top 86%',
           once: true,
         },
       });
@@ -64,7 +63,7 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
 
         <div
           ref={ctaInnerRef}
-          className="relative z-10 mx-auto flex max-w-[1000px] flex-col items-center px-6 py-28 text-center sm:px-10 sm:py-36"
+          className="relative z-10 mx-auto flex max-w-[1000px] flex-col items-center px-6 py-24 text-center sm:px-10 sm:py-32"
         >
           <ClofaStarEmblem className="h-7 w-7 text-[#C7A77B]" />
           <p className="font-brand mt-6 text-[11px] uppercase tracking-[0.28em] text-[#C7A77B]">
@@ -76,7 +75,7 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
           >
             TIME IS YOURS TO DEFINE.
           </h2>
-          <p className="font-ui mt-5 max-w-[46ch] text-sm sm:text-base leading-relaxed text-[#88827B]">
+          <p className="font-ui mt-5 max-w-[46ch] text-[15px] sm:text-base leading-relaxed text-[#D4CDC2]">
             Explore our numbered skeleton editions or schedule a private consultation with an atelier specialist.
           </p>
 
@@ -92,7 +91,7 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
             <button
               type="button"
               onClick={() => onOpenModal('contact')}
-              className="font-ui inline-flex items-center justify-center border border-[#EAE2D5]/30 px-7 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#EAE2D5] transition-colors duration-200 hover:border-[#C7A77B] hover:text-[#C7A77B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7A77B]"
+              className="font-ui inline-flex items-center justify-center border border-[#EAE2D5]/40 px-7 py-4 text-[11px] font-medium uppercase tracking-[0.22em] text-[#EAE2D5] transition-colors duration-200 hover:border-[#C7A77B] hover:text-[#C7A77B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7A77B]"
             >
               Private Enquiry
             </button>
@@ -111,7 +110,7 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
                 <p className="font-brand text-sm uppercase tracking-[0.22em] text-[#EAE2D5]">
                   CLOFA ZANCAN
                 </p>
-                <p className="font-ui mt-0.5 text-[11px] tracking-[0.14em] text-[#88827B]">
+                <p className="font-ui mt-0.5 text-xs tracking-[0.14em] text-[#C9C1B5]">
                   Geneva · Milan · Haute Horlogerie
                 </p>
               </div>
@@ -125,28 +124,28 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
               <button
                 type="button"
                 onClick={() => onNavigateSection('collection')}
-                className="font-ui text-[11px] uppercase tracking-[0.2em] text-[#EAE2D5]/80 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
+                className="font-ui text-xs uppercase tracking-[0.2em] text-[#EAE2D5]/90 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
               >
                 Collection
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateSection('our-story')}
-                className="font-ui text-[11px] uppercase tracking-[0.2em] text-[#EAE2D5]/80 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
+                className="font-ui text-xs uppercase tracking-[0.2em] text-[#EAE2D5]/90 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
               >
                 Our Story
               </button>
               <button
                 type="button"
                 onClick={() => onNavigateSection('craftsmanship')}
-                className="font-ui text-[11px] uppercase tracking-[0.2em] text-[#EAE2D5]/80 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
+                className="font-ui text-xs uppercase tracking-[0.2em] text-[#EAE2D5]/90 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
               >
                 Craftsmanship
               </button>
               <button
                 type="button"
                 onClick={() => onOpenModal('contact')}
-                className="font-ui text-[11px] uppercase tracking-[0.2em] text-[#EAE2D5]/80 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
+                className="font-ui text-xs uppercase tracking-[0.2em] text-[#EAE2D5]/90 transition-colors hover:text-[#C7A77B] whitespace-nowrap cursor-pointer"
               >
                 Contact
               </button>
@@ -157,21 +156,21 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
               <button
                 type="button"
                 onClick={() => onOpenModal('about')}
-                className="font-ui text-[11px] uppercase tracking-[0.18em] text-[#88827B] transition-colors hover:text-[#C7A77B] cursor-pointer"
+                className="font-ui text-xs uppercase tracking-[0.18em] text-[#C9C1B5] transition-colors hover:text-[#C7A77B] cursor-pointer"
               >
                 Instagram
               </button>
               <button
                 type="button"
                 onClick={() => onOpenModal('services')}
-                className="font-ui text-[11px] uppercase tracking-[0.18em] text-[#88827B] transition-colors hover:text-[#C7A77B] cursor-pointer"
+                className="font-ui text-xs uppercase tracking-[0.18em] text-[#C9C1B5] transition-colors hover:text-[#C7A77B] cursor-pointer"
               >
                 Journal
               </button>
               <button
                 type="button"
                 onClick={() => onOpenModal('pages')}
-                className="font-ui text-[11px] uppercase tracking-[0.18em] text-[#88827B] transition-colors hover:text-[#C7A77B] cursor-pointer"
+                className="font-ui text-xs uppercase tracking-[0.18em] text-[#C9C1B5] transition-colors hover:text-[#C7A77B] cursor-pointer"
               >
                 Archive
               </button>
@@ -179,15 +178,15 @@ export const FinalCtaFooter: React.FC<FinalCtaFooterProps> = ({
           </div>
 
           {/* Bottom Legal Line + Back to Top */}
-          <div className="mt-12 flex items-center justify-between gap-4 border-t border-[#EAE2D5]/[0.08] pt-6 text-[11px] text-[#88827B]">
+          <div className="mt-12 flex items-center justify-between gap-4 border-t border-[#EAE2D5]/10 pt-6 text-xs text-[#C9C1B5]">
             <p className="font-ui tracking-[0.08em]">
-              © 2026 CLOFA ZANCAN · All rights reserved.
+              © {new Date().getFullYear()} CLOFA ZANCAN · All rights reserved.
             </p>
             <button
               type="button"
               onClick={() => onNavigateSection('top')}
               aria-label="Scroll back to top"
-              className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#EAE2D5]/20 text-[#EAE2D5]/80 transition-colors hover:border-[#C7A77B] hover:text-[#C7A77B] cursor-pointer"
+              className="flex h-9 w-9 shrink-0 items-center justify-center border border-[#EAE2D5]/25 text-[#EAE2D5] transition-colors hover:border-[#C7A77B] hover:text-[#C7A77B] cursor-pointer"
             >
               <ArrowUp className="h-3.5 w-3.5" />
             </button>

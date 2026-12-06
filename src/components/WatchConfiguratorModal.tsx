@@ -366,7 +366,7 @@ export const WatchConfiguratorModal: React.FC<WatchConfiguratorModalProps> = ({
               </div>
             </div>
 
-            {/* Bottom CTA & Concept Note */}
+            {/* Bottom CTA & Price Summary */}
             <div className="space-y-3 border-t border-white/12 pt-5">
               <button
                 type="button"
@@ -374,13 +374,13 @@ export const WatchConfiguratorModal: React.FC<WatchConfiguratorModalProps> = ({
                   skipFocusRestoreRef.current = true;
                   onEnquireConfiguration(watch, activeBand.label);
                 }}
-                className="font-ui flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#F4F1EA] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#0A0A0A] transition-colors hover:bg-[#E4B889] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4B889]"
+                className="font-ui flex w-full items-center justify-center gap-2 rounded-[4px] bg-[#C7A77B] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#0A0A0A] transition-colors hover:bg-[#EAE2D5] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#E4B889]"
               >
-                <span>Enquire about this configuration</span>
+                <span>Enquire About This Timepiece</span>
                 <ArrowRight className="h-3.5 w-3.5" />
               </button>
               <p className="font-ui text-center text-xs leading-relaxed text-neutral-300">
-                Portfolio horology concept · No pricing or commercial checkout.
+                {watch.price} · Bespoke atelier allocation dossier
               </p>
             </div>
           </div>

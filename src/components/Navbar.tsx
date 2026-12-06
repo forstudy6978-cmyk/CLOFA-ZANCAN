@@ -151,14 +151,30 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
           </nav>
 
-          {/* Zone 3: Minimal Two-Line Hamburger Menu Trigger */}
-          <div className="flex items-center gap-4 shrink-0">
+          {/* Zone 3: Desktop Studio & Enquire Actions (Hamburger hidden on desktop to avoid redundancy) */}
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={onOpenConfigurator}
+              className="font-ui hidden md:inline-flex items-center gap-2 border border-[#C7A77B]/55 bg-[#151310]/80 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#C7A77B] transition-colors duration-200 hover:border-[#C7A77B] hover:bg-[#C7A77B] hover:text-[#080807] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C7A77B]"
+            >
+              3D Studio
+            </button>
+            <button
+              type="button"
+              onClick={onOpenBag}
+              className="font-ui hidden md:inline-flex items-center gap-2 border border-[#EAE2D5]/25 px-4 py-2 text-[11px] font-medium uppercase tracking-[0.2em] text-[#EAE2D5] transition-colors duration-200 hover:border-[#C7A77B] hover:text-[#C7A77B] whitespace-nowrap cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C7A77B]"
+            >
+              <span>Enquire{cartCount > 0 ? ` (${cartCount})` : ''}</span>
+            </button>
+
+            {/* Mobile-Only Minimal Two-Line Hamburger Menu Trigger */}
             <button
               type="button"
               onClick={() => setMenuOpen(true)}
               aria-label="Open atelier navigation menu"
               aria-expanded={menuOpen}
-              className="group relative flex h-11 w-11 items-center justify-center text-[#EAE2D5] transition-colors duration-200 hover:text-[#C7A77B] cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C7A77B]"
+              className="group relative flex h-11 w-11 items-center justify-center text-[#EAE2D5] transition-colors duration-200 hover:text-[#C7A77B] cursor-pointer md:hidden focus-visible:outline-2 focus-visible:outline-[#C7A77B]"
             >
               <span className="flex w-7 flex-col items-end gap-[7px]">
                 <span className="block h-px w-7 bg-current transition-transform duration-300 group-hover:translate-x-[-2px]" />
@@ -174,7 +190,7 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       </header>
 
-      {/* Editorial Right Slide-Over Menu Drawer */}
+      {/* Editorial Mobile Slide-Over Menu Drawer */}
       <AnimatePresence>
         {menuOpen && (
           <motion.div
@@ -182,7 +198,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="fixed inset-0 z-50 flex justify-end bg-[#080807]/75 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex justify-end bg-[#080807]/75 backdrop-blur-sm md:hidden"
             onClick={() => setMenuOpen(false)}
           >
             <motion.aside
@@ -191,7 +207,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               exit={{ x: '100%' }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
               onClick={(e) => e.stopPropagation()}
-              aria-label="Full Navigation"
+              aria-label="Mobile Navigation"
               className="relative flex h-full w-full max-w-md flex-col justify-between border-l border-[#EAE2D5]/12 bg-[#080807] px-8 py-8 text-[#EAE2D5] sm:px-12"
             >
               <div className="flex items-center justify-between border-b border-[#EAE2D5]/10 pb-6">
@@ -218,14 +234,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                   { num: '03', label: 'Our Story', action: () => scrollToSection('our-story') },
                   {
                     num: '04',
-                    label: '3D Configurator',
-                    action: () => {
-                      setMenuOpen(false);
-                      onOpenConfigurator();
-                    },
-                  },
-                  {
-                    num: '05',
                     label: `Enquiry List${cartCount > 0 ? ` (${cartCount})` : ''}`,
                     action: () => {
                       setMenuOpen(false);
@@ -233,7 +241,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                     },
                   },
                   {
-                    num: '06',
+                    num: '05',
                     label: 'Private Concierge',
                     action: () => {
                       setMenuOpen(false);
@@ -248,19 +256,19 @@ export const Navbar: React.FC<NavbarProps> = ({
                     className="group flex items-baseline justify-between border-b border-[#EAE2D5]/10 pb-4 text-left transition-colors hover:border-[#C7A77B]/50 cursor-pointer focus-visible:outline-2 focus-visible:outline-[#C7A77B]"
                   >
                     <div className="flex items-baseline gap-4">
-                      <span className="font-ui text-[11px] tabular-nums tracking-[0.18em] text-[#9A7250]">
+                      <span className="font-ui text-[11px] tabular-nums tracking-[0.18em] text-[#C7A77B]">
                         {item.num}.
                       </span>
                       <span className="font-editorial text-3xl font-normal tracking-wide text-[#EAE2D5] transition-colors group-hover:text-[#C7A77B]">
                         {item.label}
                       </span>
                     </div>
-                    <ArrowRight className="h-4 w-4 text-[#88827B] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#C7A77B]" />
+                    <ArrowRight className="h-4 w-4 text-[#C9C1B5] transition-transform duration-200 group-hover:translate-x-1 group-hover:text-[#C7A77B]" />
                   </button>
                 ))}
               </nav>
 
-              <div className="border-t border-[#EAE2D5]/10 pt-6 text-xs text-[#88827B]">
+              <div className="border-t border-[#EAE2D5]/10 pt-6 text-xs text-[#D2CBC0]">
                 <p className="font-brand uppercase tracking-[0.2em] text-[#C7A77B]">
                   Geneva · Milan
                 </p>

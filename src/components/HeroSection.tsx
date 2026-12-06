@@ -11,12 +11,14 @@ interface HeroSectionProps {
   featuredWatch: WatchModel;
   onDiscoverWatch: () => void;
   onInspectWatch: (watch: WatchModel) => void;
+  onOpenConfigurator: () => void;
 }
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   featuredWatch,
   onDiscoverWatch,
   onInspectWatch,
+  onOpenConfigurator,
 }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const darkVeilRef = useRef<HTMLDivElement | null>(null);
@@ -83,97 +85,68 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       return;
     }
 
+    let safetyTimer = 0;
+
     const ctx = gsap.context(() => {
-      // 1. Initial cinematic dark state
-      gsap.set(darkVeilRef.current, { opacity: 1 });
-      gsap.set(ambientGlowRef.current, { opacity: 0, scale: 0.85 });
-      gsap.set(volumetricRayRef.current, { opacity: 0 });
-      gsap.set(haloWrapRef.current, { opacity: 0, scale: 0.92 });
-      gsap.set(particlesWrapRef.current, { opacity: 0 });
-      gsap.set(watchRevealRef.current, { opacity: 0, scale: 0.9, y: 26 });
-      gsap.set(bezelSweepRef.current, { xPercent: -135, opacity: 0 });
-
-      gsap.set(brandRowRef.current, { opacity: 0, y: 14 });
-      gsap.set([headlineLine1Ref.current, headlineLine2Ref.current], {
-        clipPath: 'inset(0% 0% 100% 0%)',
-        y: 34,
-        opacity: 0.01,
-      });
-      gsap.set(subtextRef.current, { opacity: 0, y: 16 });
-      gsap.set(ctaWrapRef.current, { opacity: 0, y: 16 });
-      gsap.set(scrollCueRef.current, { opacity: 0, y: 10 });
-
-      // 2. Sequenced cinematic entrance timeline
-      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
-
-      intro
-        // Step 1-2: Dark screen lifts as warm golden light illuminates backdrop
-        .to(darkVeilRef.current, { opacity: 0, duration: 0.75, ease: 'power2.inOut' }, 0.05)
-        .to(
+      // Subtle entrance lift without ever hiding copy or watch at opacity 0 on frame 1
+      gsap.set(darkVeilRef.current, { opacity: 0, display: 'none' });
+      gsap.set(
+        [
           ambientGlowRef.current,
-          { opacity: 1, scale: 1, duration: 1.4, ease: 'power2.out' },
-          0.12
-        )
-        .to(volumetricRayRef.current, { opacity: 1, duration: 1.5 }, 0.22)
-        // Step 3: Floating dust particles & halo appear
-        .to(particlesWrapRef.current, { opacity: 1, duration: 1.2 }, 0.28)
-        .to(haloWrapRef.current, { opacity: 1, scale: 1, duration: 1.35 }, 0.32)
-        // Step 4: Watch emerges from darkness with scale & opacity
-        .to(
+          volumetricRayRef.current,
+          haloWrapRef.current,
+          particlesWrapRef.current,
           watchRevealRef.current,
-          { opacity: 1, scale: 1, y: 0, duration: 1.45, ease: 'power3.out' },
-          0.42
+          brandRowRef.current,
+          headlineLine1Ref.current,
+          headlineLine2Ref.current,
+          subtextRef.current,
+          ctaWrapRef.current,
+          scrollCueRef.current,
+        ],
+        { opacity: 1, clearProps: 'clipPath' }
+      );
+
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      intro
+        .fromTo(
+          watchRevealRef.current,
+          { scale: 0.96, y: 12 },
+          { scale: 1, y: 0, duration: 0.95 },
+          0
         )
-        // Step 5: Narrow light sweep travels across the metallic bezel
+        .fromTo(
+          [headlineLine1Ref.current, headlineLine2Ref.current],
+          { y: 14 },
+          { y: 0, duration: 0.75, stagger: 0.08 },
+          0
+        )
         .fromTo(
           bezelSweepRef.current,
           { xPercent: -135, opacity: 0 },
           {
             xPercent: 145,
-            opacity: 0.9,
-            duration: 1.35,
+            opacity: 0.85,
+            duration: 1.2,
             ease: 'power2.inOut',
           },
-          1.02
+          0.35
         )
-        .to(bezelSweepRef.current, { opacity: 0, duration: 0.3 }, 2.1)
-        // Step 6: Brand kicker & Headline reveal with elegant clipping masks
-        .to(brandRowRef.current, { opacity: 1, y: 0, duration: 0.8 }, 0.88)
-        .to(
-          headlineLine1Ref.current,
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            y: 0,
-            opacity: 1,
-            duration: 0.95,
-            ease: 'power4.out',
-          },
-          0.98
-        )
-        .to(
-          headlineLine2Ref.current,
-          {
-            clipPath: 'inset(0% 0% 0% 0%)',
-            y: 0,
-            opacity: 1,
-            duration: 0.95,
-            ease: 'power4.out',
-          },
-          1.12
-        )
-        // Step 7: Supporting text appears after headline
-        .to(subtextRef.current, { opacity: 1, y: 0, duration: 0.8 }, 1.42)
-        // Step 8: CTA button & scroll cue appear last
-        .to(ctaWrapRef.current, { opacity: 1, y: 0, duration: 0.8 }, 1.62)
-        .to(scrollCueRef.current, { opacity: 1, y: 0, duration: 0.7 }, 1.82);
+        .to(bezelSweepRef.current, { opacity: 0, duration: 0.3 }, 1.35);
 
-      // 3. ScrollTrigger cinematic camera push & dark mask transition
+      safetyTimer = window.setTimeout(() => {
+        if (watchRevealRef.current) {
+          gsap.set(watchRevealRef.current, { opacity: 1 });
+        }
+      }, 1500);
+
+      // ScrollTrigger cinematic camera push & dark mask transition
       const isDesktop = window.matchMedia('(min-width: 768px)').matches;
       const scrollTl = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: isDesktop ? '+=95%' : '+=55%',
+          end: isDesktop ? '+=75%' : '+=45%',
           pin: isDesktop,
           scrub: 1.05,
           anticipatePin: 1,
@@ -246,7 +219,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         );
     }, section);
 
-    return () => ctx.revert();
+    return () => {
+      window.clearTimeout(safetyTimer);
+      ctx.revert();
+    };
   }, [reducedMotion]);
 
   // Interactive Pointer Tilt & Depth Parallax
@@ -361,26 +337,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
       {/* Main Hero Grid Container */}
       <div className="relative z-10 mx-auto grid min-h-[100dvh] w-full max-w-[1440px] grid-cols-1 items-center gap-6 px-6 pt-24 pb-20 sm:px-10 md:grid-cols-12 md:gap-8 md:pt-20 md:pb-16 lg:px-14">
-        {/* Left Editorial Column (Uncluttered dark backdrop for sharp contrast) */}
+        {/* Left Editorial Column (Immediate contrast & balanced density) */}
         <div
           ref={leftCopyRef}
-          className="order-2 md:order-1 md:col-span-6 lg:col-span-5 relative z-20 flex flex-col items-start"
+          className="order-2 md:order-1 md:col-span-6 relative z-20 flex flex-col items-start"
         >
           {/* Kicker + Thin Bronze Rule */}
-          <div ref={brandRowRef} className="flex w-full max-w-[420px] items-center gap-5">
-            <span className="font-brand text-[11px] sm:text-xs font-normal uppercase tracking-[0.28em] text-[#EAE2D5]/80 whitespace-nowrap shrink-0">
-              CLOFA ZANCAN
+          <div ref={brandRowRef} className="flex w-full max-w-[440px] items-center gap-5">
+            <span className="font-brand text-xs font-normal uppercase tracking-[0.28em] text-[#C7A77B] whitespace-nowrap shrink-0">
+              CLOFA ZANCAN · GENEVA
             </span>
             <span
               aria-hidden="true"
-              className="h-px flex-1 bg-gradient-to-r from-[#C7A77B]/55 via-[#9A7250]/25 to-transparent"
+              className="h-px flex-1 bg-gradient-to-r from-[#C7A77B]/65 via-[#9A7250]/30 to-transparent"
             />
           </div>
 
-          {/* Clipped Display Headline */}
+          {/* Display Headline */}
           <h1
             id="hero-heading"
-            className="font-editorial mt-5 sm:mt-7 text-[clamp(3.15rem,6.7vw,6.35rem)] font-normal uppercase tracking-[0.03em] leading-[0.94] text-[#EAE2D5]"
+            className="font-editorial mt-4 sm:mt-6 text-[clamp(3.15rem,6.5vw,6.25rem)] font-normal uppercase tracking-[0.03em] leading-[0.94] text-[#EAE2D5]"
           >
             <span className="block overflow-hidden pb-1">
               <span ref={headlineLine1Ref} className="block will-change-transform">
@@ -394,33 +370,41 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             </span>
           </h1>
 
-          {/* Supporting Text */}
+          {/* Supporting Text + Key Caliber Anchor */}
           <p
             ref={subtextRef}
-            className="font-editorial mt-5 sm:mt-6 text-lg sm:text-[1.45rem] font-normal tracking-[0.12em] text-[#EAE2D5]/85"
+            className="font-editorial mt-4 sm:mt-5 text-xl sm:text-[1.5rem] font-normal tracking-[0.08em] text-[#EAE2D5]"
           >
             Precision in every detail.
           </p>
+          <p className="font-ui mt-2.5 max-w-[44ch] text-[15px] leading-relaxed text-[#D4CDC2]">
+            {featuredWatch.name} — {featuredWatch.caliber}, 72-hour twin-barrel reserve, hand-finished titanium &amp; rose-bronze architecture.{' '}
+            <span className="font-medium text-[#C7A77B]">{featuredWatch.price}</span>.
+          </p>
 
-          {/* CTA Button */}
-          <div ref={ctaWrapRef} className="mt-8 sm:mt-10 flex flex-wrap items-center gap-6">
+          {/* CTA Row: Primary Collection + Desktop 3D Studio */}
+          <div ref={ctaWrapRef} className="mt-7 sm:mt-8 flex flex-wrap items-center gap-4">
             <button
               type="button"
               onClick={onDiscoverWatch}
-              className="font-ui group relative inline-flex items-center gap-4 overflow-hidden border border-[#EAE2D5]/55 bg-[#080807]/60 px-7 py-3.5 text-[11px] font-medium uppercase tracking-[0.22em] text-[#EAE2D5] transition-colors duration-300 hover:border-[#C7A77B] hover:text-[#EAE2D5] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7A77B]"
+              className="font-ui group relative inline-flex items-center gap-4 overflow-hidden border border-[#C7A77B] bg-[#C7A77B] px-7 py-3.5 text-[11px] font-semibold uppercase tracking-[0.22em] text-[#080807] transition-colors duration-300 hover:border-[#EAE2D5] hover:bg-[#EAE2D5] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7A77B]"
             >
-              <span
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-[#C7A77B]/20 to-transparent transition-transform duration-500 ease-out group-hover:translate-x-full"
-              />
               <span className="relative z-10">Discover the Watch</span>
-              <ArrowRight className="relative z-10 h-3.5 w-3.5 text-[#C7A77B] transition-transform duration-300 group-hover:translate-x-1" />
+              <ArrowRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+
+            <button
+              type="button"
+              onClick={onOpenConfigurator}
+              className="font-ui hidden md:inline-flex items-center gap-3 border border-[#EAE2D5]/45 bg-[#080807]/65 px-6 py-3.5 text-[11px] font-medium uppercase tracking-[0.2em] text-[#EAE2D5] transition-colors duration-200 hover:border-[#C7A77B] hover:text-[#C7A77B] whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C7A77B]"
+            >
+              Open 3D Configurator
             </button>
           </div>
         </div>
 
         {/* Right Side: Dominant Isolated Skeleton Watch + Soft Circular Halo */}
-        <div className="order-1 md:order-2 md:col-span-6 lg:col-span-7 relative flex items-center justify-center md:justify-end">
+        <div className="order-1 md:order-2 md:col-span-6 relative flex items-center justify-center md:justify-end">
           <div
             ref={watchScrollGroupRef}
             className="relative flex w-full max-w-[440px] sm:max-w-[540px] md:max-w-[660px] lg:max-w-[780px] items-center justify-center will-change-transform md:translate-x-4 lg:translate-x-8"
@@ -499,7 +483,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <img
                     src={HERO_WATCH_IMAGE}
                     alt="CLOFA ZANCAN Nocturne Squelette openworked mechanical skeleton wristwatch"
-                    referrerPolicy="no-referrer"
+                    decoding="sync"
+                    fetchPriority="high"
+                    onLoad={() => ScrollTrigger.refresh()}
                     className="relative z-10 block h-auto w-full object-contain drop-shadow-[0_28px_50px_rgba(0,0,0,0.92)]"
                     style={{
                       filter: 'contrast(1.04) brightness(0.98)',

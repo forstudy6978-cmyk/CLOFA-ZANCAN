@@ -157,11 +157,12 @@ export default function App() {
         />
 
         <main>
-          {/* 1. Cinematic Hero Section (Reference-Matched + GSAP Sequence + ScrollTrigger Film Push) */}
+          {/* 1. Cinematic Hero Section (Immediate Visibility + GSAP Sequence + ScrollTrigger Film Push) */}
           <HeroSection
             featuredWatch={WATCH_COLLECTION[0]}
             onDiscoverWatch={() => scrollToSection('collection')}
             onInspectWatch={handleOpenProduct}
+            onOpenConfigurator={() => setConfiguratorOpen(true)}
           />
 
           {/* 2. Collection Section: THE ART OF PRECISION. */}

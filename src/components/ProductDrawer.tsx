@@ -108,7 +108,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
               className={`font-ui text-xs font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'product'
                   ? 'text-[#C7A77B] underline underline-offset-8 decoration-1'
-                  : 'text-[#88827B] hover:text-[#EAE2D5]'
+                  : 'text-[#C9C1B5] hover:text-[#EAE2D5]'
               }`}
             >
               Timepiece
@@ -119,11 +119,11 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
               className={`font-ui flex items-center gap-2 text-xs font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                 activeTab === 'bag'
                   ? 'text-[#C7A77B] underline underline-offset-8 decoration-1'
-                  : 'text-[#88827B] hover:text-[#EAE2D5]'
+                  : 'text-[#C9C1B5] hover:text-[#EAE2D5]'
               }`}
             >
               <span>Enquiry List</span>
-              <span className="tabular-nums text-[#88827B]">({totalCount})</span>
+              <span className="tabular-nums text-[#C9C1B5]">({totalCount})</span>
             </button>
           </div>
           <button
@@ -142,18 +142,32 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
           {activeTab === 'product' ? (
             <div className="space-y-6">
               {isOpen && bandVariant === 'steel' ? (
-                <div className="flex flex-col items-center justify-center border border-[#EAE2D5]/12 bg-[#151310] p-4">
-                  <div className="h-60 w-full">
-                    <Watch3DViewport
-                      slot="drawer"
-                      posterUrl={selectedWatch.image}
-                      alt={`${selectedWatch.name} with brushed titanium link bracelet 3D configuration`}
+                <>
+                  <div className="hidden md:flex flex-col items-center justify-center border border-[#EAE2D5]/12 bg-[#151310] p-4">
+                    <div className="h-60 w-full">
+                      <Watch3DViewport
+                        slot="drawer"
+                        posterUrl={selectedWatch.image}
+                        alt={`${selectedWatch.name} with brushed titanium link bracelet 3D configuration`}
+                      />
+                    </div>
+                    <p className="font-ui mt-2 text-center text-xs leading-snug text-[#D2CBC0]">
+                      Interactive 3D bracelet configuration · Studio photos show signature strap.
+                    </p>
+                  </div>
+                  <div className="md:hidden relative flex flex-col items-center justify-center overflow-hidden border border-[#EAE2D5]/12 bg-[#151310] p-6">
+                    <img
+                      src={selectedWatch.image}
+                      alt={`${selectedWatch.name} — ${activeBandOption.label}`}
+                      referrerPolicy="no-referrer"
+                      className={`relative z-10 h-56 w-full ${
+                        selectedWatch.imageMode === 'cutout'
+                          ? 'object-contain'
+                          : 'object-cover'
+                      }`}
                     />
                   </div>
-                  <p className="font-ui mt-2 text-center text-xs leading-snug text-[#88827B]">
-                    Interactive 3D bracelet configuration · Studio photos show signature strap.
-                  </p>
-                </div>
+                </>
               ) : (
                 <div className="relative flex flex-col items-center justify-center overflow-hidden border border-[#EAE2D5]/12 bg-[#151310] p-6">
                   <div
@@ -181,7 +195,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                 <button
                   type="button"
                   onClick={onOpenConfigurator}
-                  className="font-ui flex w-full items-center justify-center gap-2 border border-[#C7A77B]/40 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C7A77B] transition-colors hover:border-[#C7A77B] hover:bg-[#C7A77B] hover:text-[#080807] cursor-pointer"
+                  className="hidden md:flex font-ui w-full items-center justify-center gap-2 border border-[#C7A77B]/55 px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.18em] text-[#C7A77B] transition-colors hover:border-[#C7A77B] hover:bg-[#C7A77B] hover:text-[#080807] cursor-pointer"
                 >
                   <SlidersHorizontal className="h-3.5 w-3.5" />
                   <span>Open Interactive 3D Configurator</span>
@@ -189,7 +203,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
               )}
 
               <div>
-                <p className="font-brand text-[11px] uppercase tracking-[0.2em] text-[#9A7250]">
+                <p className="font-brand text-[11px] uppercase tracking-[0.2em] text-[#C7A77B]">
                   {selectedWatch.reference} · {selectedWatch.collection}
                 </p>
                 <div className="mt-2 flex items-baseline justify-between gap-4">
@@ -200,7 +214,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                     {selectedWatch.price}
                   </span>
                 </div>
-                <p className="font-ui mt-3 text-sm leading-relaxed text-[#88827B]">
+                <p className="font-ui mt-3 text-[15px] leading-relaxed text-[#D4CDC2]">
                   {selectedWatch.description}
                 </p>
               </div>
@@ -227,7 +241,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                       >
                         <div>
                           <span className="block text-[13px] font-medium">{opt.label}</span>
-                          <span className="mt-0.5 block text-xs text-[#88827B]">
+                          <span className="mt-0.5 block text-xs text-[#C9C1B5]">
                             {opt.note}
                           </span>
                         </div>
@@ -245,31 +259,31 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                 </p>
                 <dl className="mt-3 divide-y divide-[#EAE2D5]/10 text-[13px]">
                   <div className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[#88827B] shrink-0">Caliber</dt>
+                    <dt className="text-[#C9C1B5] shrink-0">Caliber</dt>
                     <dd className="font-medium text-right text-[#EAE2D5]">
                       {selectedWatch.caliber} · {selectedWatch.powerReserve}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[#88827B] shrink-0">Case &amp; Bezel</dt>
+                    <dt className="text-[#C9C1B5] shrink-0">Case &amp; Bezel</dt>
                     <dd className="font-medium text-right text-[#EAE2D5]">
                       {selectedWatch.caseFinish}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[#88827B] shrink-0">Dial</dt>
+                    <dt className="text-[#C9C1B5] shrink-0">Dial</dt>
                     <dd className="font-medium text-right text-[#EAE2D5]">
                       {selectedWatch.dialArchitecture}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[#88827B] shrink-0">Architecture</dt>
+                    <dt className="text-[#C9C1B5] shrink-0">Architecture</dt>
                     <dd className="font-medium text-right text-[#EAE2D5]">
                       {selectedWatch.visibleComplications}
                     </dd>
                   </div>
                   <div className="flex justify-between gap-4 py-2.5">
-                    <dt className="text-[#88827B] shrink-0">Band</dt>
+                    <dt className="text-[#C9C1B5] shrink-0">Band</dt>
                     <dd className="font-medium text-right text-[#EAE2D5]">
                       {activeBandOption.label}
                     </dd>
@@ -285,7 +299,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
               <h3 className="font-editorial mt-5 text-3xl font-normal text-[#EAE2D5]">
                 Private Enquiry Registered
               </h3>
-              <p className="font-ui mt-2 max-w-sm text-sm leading-relaxed text-[#88827B]">
+              <p className="font-ui mt-2 max-w-sm text-sm leading-relaxed text-[#D4CDC2]">
                 Thank you, {clientName}. Your atelier request for {clientEmail} has been recorded. A CLOFA ZANCAN specialist will prepare your private dossier.
               </p>
               <button
@@ -301,11 +315,11 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
             </div>
           ) : cart.length === 0 ? (
             <div className="flex h-full flex-col items-center justify-center py-12 text-center">
-              <Bookmark className="h-8 w-8 text-[#9A7250]" strokeWidth={1.5} />
+              <Bookmark className="h-8 w-8 text-[#C7A77B]" strokeWidth={1.5} />
               <p className="font-editorial mt-4 text-2xl text-[#EAE2D5]">
                 Your enquiry list is empty
               </p>
-              <p className="mt-1.5 max-w-xs text-sm text-[#88827B]">
+              <p className="mt-1.5 max-w-xs text-sm text-[#D4CDC2]">
                 Select any timepiece from the collection to add it to your private consultation list.
               </p>
               <button
@@ -341,7 +355,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                           {item.watch.price}
                         </span>
                       </div>
-                      <p className="mt-0.5 text-xs text-[#88827B]">{item.strapOption}</p>
+                      <p className="mt-0.5 text-xs text-[#D2CBC0]">{item.strapOption}</p>
                       <div className="mt-3 flex items-center justify-between">
                         <div className="flex items-center border border-[#EAE2D5]/20">
                           <button
@@ -364,7 +378,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                             <Plus className="h-3 w-3" />
                           </button>
                         </div>
-                        <span className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#9A7250]">
+                        <span className="font-ui text-[11px] uppercase tracking-[0.14em] text-[#C7A77B]">
                           {item.watch.reference}
                         </span>
                       </div>
@@ -377,7 +391,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                 <p className="font-ui text-xs font-medium uppercase tracking-[0.16em] text-[#C7A77B]">
                   Request Private Salon Viewing
                 </p>
-                <p className="text-xs leading-relaxed text-[#88827B]">
+                <p className="text-xs leading-relaxed text-[#D2CBC0]">
                   Register your details to receive availability and allocation documentation for the selected pieces.
                 </p>
                 <input
@@ -386,7 +400,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                   value={clientName}
                   onChange={(e) => setClientName(e.target.value)}
                   placeholder="Full Name"
-                  className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
+                  className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#A8A095] focus:border-[#C7A77B] focus:outline-none"
                 />
                 <input
                   type="email"
@@ -394,7 +408,7 @@ export const ProductDrawer: React.FC<ProductDrawerProps> = ({
                   value={clientEmail}
                   onChange={(e) => setClientEmail(e.target.value)}
                   placeholder="Email Address"
-                  className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#88827B] focus:border-[#C7A77B] focus:outline-none"
+                  className="w-full border border-[#EAE2D5]/20 bg-[#151310] px-3.5 py-2.5 text-sm text-[#EAE2D5] placeholder:text-[#A8A095] focus:border-[#C7A77B] focus:outline-none"
                 />
                 <button
                   type="submit"
